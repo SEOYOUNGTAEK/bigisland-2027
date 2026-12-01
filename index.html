@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>빅아일랜드 2027.1 · 여행 일정</title>
+<meta name="theme-color" content="#0f2a3d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌋</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#0f2a3d; --ink2:#3d5566; --mute:#7a8b97; --line:#e5e0d6;
+  --sand:#faf6ef; --card:#ffffff; --lava:#e2562b; --sea:#1f7a8c; --leaf:#3f7d4e; --sun:#e8a530; --night:#4b4f9e;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:Pretendard,-apple-system,system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:var(--sea)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#0f2a3d 0%,#173f57 55%,#7a3a24 130%);color:#fff;padding:36px 0 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e2562b55,transparent 70%)}
+.hero .kicker{font-size:13px;letter-spacing:.08em;opacity:.75}
+.hero h1{font-size:30px;line-height:1.2;margin:6px 0 10px;font-weight:800}
+.hero p{margin:0;opacity:.85;font-size:15px}
+.flights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;position:relative;z-index:1}
+.flight{background:#ffffff14;border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;font-size:13px}
+.flight b{display:block;font-size:14px;margin-bottom:2px}
+.flight span{opacity:.75}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:1000;background:#faf6efee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+section{padding:26px 0 6px}
+h2{font-size:21px;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+
+/* overview */
+.ov{display:grid;gap:8px}
+.ovrow{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;border:1px solid var(--line)}
+.ovdot{width:10px;height:38px;border-radius:6px;flex:0 0 auto}
+.ovrow .d{font-weight:800;font-size:14px;min-width:62px}
+.ovrow .t{font-size:14px;color:var(--ink2)}
+.ovrow .t b{color:var(--ink)}
+.map{height:260px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#dfe9ec;z-index:0}
+.map.big{height:300px;margin-bottom:12px}
+
+/* day */
+.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.daystat{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.why{background:#fff7e8;border:1px solid #f1dfb8;border-radius:12px;padding:10px 12px;font-size:14px;color:#6b5320;margin:12px 0}
+.btns{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.btn{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:12px;background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+.tl{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.st{position:relative;padding:0 0 14px 44px}
+.num{position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;border:3px solid var(--sand)}
+.num.move{background:#b9c3ca;color:var(--ink);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.box .time{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.box h3{font-size:16px;margin:1px 0 3px;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px}
+.tag.food{background:#fde7dd;color:#b3401b}
+.tag.sight{background:#dcefee;color:#16606e}
+.tag.event{background:#e6e4f6;color:#3d3f8c}
+.tag.beach{background:#dff0e3;color:#2f6a3d}
+.box p{margin:0;font-size:14px;color:var(--ink2)}
+.box .tip{margin-top:6px;font-size:13px;color:#8a5a00;background:#fff8e6;border-radius:8px;padding:6px 8px}
+.box .go{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;text-decoration:none}
+.st.move .box{background:transparent;border:0;padding:6px 0}
+.st.move p{font-size:13px;color:var(--mute)}
+
+/* food & tips */
+.grid{display:grid;gap:10px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fcard h3{margin:0 0 6px;font-size:15px}
+.fcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.fcard li{margin:3px 0}
+.fcard li b{color:var(--ink)}
+.check li{list-style:none;margin-left:-18px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px}
+.leaflet-container{font-family:inherit}
+.pin{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px #0005}
+.pin.home{background:#0f2a3d!important;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">HAWAI‘I · BIG ISLAND · 2027</div>
+    <h1>빅아일랜드 4박 5일<br>1/4(월) – 1/9(토)</h1>
+    <p>숙소 아웃리거 코나 리조트 (케아우호우 베이) · 렌트카 일주</p>
+    <div class="flights">
+      <div class="flight"><b>가는 편 1/4</b>ICN 20:50 → HNL 09:40<br>HNL 12:50 → KOA 13:39<br><span>KE053 · KE7744</span></div>
+      <div class="flight"><b>오는 편 1/9</b>KOA 08:53 → HNL 09:47<br>HNL 11:40 → ICN 17:35<span style="font-size:11px">(+1)</span><br><span>KE7748 · KE054</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+  <section id="overview">
+    <h2>한눈에 보기</h2>
+    <p class="sub">5박 모두 같은 숙소 · 섬 서쪽(코나)을 베이스로 하루씩 다녀오는 구성</p>
+    <div id="ovmap" class="map big"></div>
+    <div class="ov" id="ov"></div>
+    <div class="why" style="margin-top:14px">
+      <b>순서를 이렇게 짠 이유</b><br>
+      · <b>별 투어를 1/5</b>에 둔 건, 1월엔 정상에 눈·결빙이 생겨 취소되는 날이 있어 1/8을 예비일로 남기려고.<br>
+      · <b>발표일엔 코할라</b>를 묶었어요. 힐튼 와이콜로아에서 마우나케아 호텔까지 15분.<br>
+      · <b>화산</b>(트레일)과 <b>힐로</b>는 하루씩 따로. 합치면 운전만 5시간 이상.<br>
+      · 1/7은 일몰 후 용암 글로우까지 보면 길어지니, 다음 날 힐로는 7:30 출발로 여유 있게.
+    </div>
+  </section>
+
+  <div id="days"></div>
+
+  <section id="food">
+    <h2>맛집 모음</h2>
+    <p class="sub">★ = 일정에 넣은 곳 · 나머지는 대안</p>
+    <div class="grid">
+      <div class="fcard"><h3>🏝️ 코나 · 케아우호우</h3><ul>
+        <li>★ <b>Costco Kona</b> — 1/4 장보기 + 포케 (공항 근처)</li>
+        <li><b>Da Poke Shack</b> — 포케 맛집, 오후 품절 잦음 (힐로에선 수이산으로)</li>
+        <li>★ <b>Ultimate Burger</b> — 코나 커먼스, 현지 소고기 버거</li>
+        <li>★ <b>Island Lava Java</b> — 바다 보며 브런치</li>
+        <li>★ <b>Kona Brewing Co.</b> — 펍 피자 + 수제맥주</li>
+        <li>★ <b>Huggo’s on the Rocks</b> — 바다 바로 앞 선셋 디너</li>
+        <li><b>Rays on the Bay</b> — 숙소 안, 밤에 만타 조명</li>
+        <li><b>Big Island Grill</b> — 로코모코·플레이트 런치</li>
+      </ul></div>
+      <div class="fcard"><h3>🌴 와이콜로아 · 코할라</h3><ul>
+        <li>★ <b>Lava Lava Beach Club</b> — A-Bay 해변 테이블</li>
+        <li>★ <b>Manta (마우나케아 비치 호텔)</b> — 디너 후 만타 포인트</li>
+        <li><b>Monstera Noodles & Sushi</b> — 마우나 라니</li>
+        <li><b>Island Fish & Chips</b> — 킹스 샵스, 가볍게</li>
+      </ul></div>
+      <div class="fcard"><h3>🌋 화산 가는 길</h3><ul>
+        <li>★ <b>Greenwell Farms</b> — 무료 시음 커피</li>
+        <li>★ <b>Punalu‘u Bake Shop</b> — 미국 최남단 빵집, 말라사다</li>
+        <li>★ <b>Volcano House · The Rim</b> — 분화구 뷰 점심</li>
+        <li>★ <b>Thai Thai</b> — 볼케이노 빌리지 저녁</li>
+        <li><b>Café Ono / Kīlauea Lodge</b> — 대안</li>
+      </ul></div>
+      <div class="fcard"><h3>🌧️ 힐로</h3><ul>
+        <li>★ <b>Suisan Fish Market</b> — 포케 (일요일 휴무)</li>
+        <li>★ <b>Two Ladies Kitchen</b> — 딸기 모찌</li>
+        <li>★ <b>Big Island Candies</b> — 선물용 쿠키</li>
+        <li><b>Café 100</b> — 로코모코 원조</li>
+        <li><b>Ken’s House of Pancakes</b> — 24시간 다이너</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>준비물 · 체크</h2>
+    <div class="grid">
+      <div class="fcard"><h3>🧳 챙길 것</h3><ul class="check">
+        <li>☐ 리프 세이프 선크림 (하와이 법)</li>
+        <li>☐ 스노클 장비 (없으면 카할루우 해변 대여)</li>
+        <li>☐ 방풍 재킷 + 우비 (화산 10~15°C, 힐로 비)</li>
+        <li>☐ 긴바지·운동화·장갑 (별 투어, 정상 영하)</li>
+        <li>☐ 트레킹화, 물병 (킬라우에아 이키)</li>
+        <li>☐ 발표 자료·노트북 + 11자형(돼지코) 어댑터 (110V)</li>
+      </ul></div>
+      <div class="fcard"><h3>📌 미리 예약·확인</h3><ul class="check">
+        <li>☐ 별 투어 1/5 예약 (무료 취소 상품 + 1/8 예비)</li>
+        <li>☐ 마우나케아 호텔 Manta 1/6 저녁 예약 → 주차 해결</li>
+        <li>☐ Huggo’s 1/8 선셋 디너 예약</li>
+        <li>☐ 1/6 밤, 다음 날 화산 가기 전 <a href="https://www.usgs.gov/volcanoes/kilauea" target="_blank">USGS 킬라우에아</a> 분화 상태</li>
+        <li>☐ <a href="https://www.nps.gov/havo/" target="_blank">화산 국립공원</a> 트레일 폐쇄 여부</li>
+        <li>☐ 렌트카: 마우나케아 정상 도로는 대부분 계약상 금지</li>
+      </ul></div>
+      <div class="fcard"><h3>🌤️ 1월 날씨</h3><ul>
+        <li>코나 맑음 26~28°C · 일몰 약 18:10</li>
+        <li>힐로 비 잦음 · 화산 지대 10~15°C</li>
+        <li>마우나케아 정상 영하, 눈 올 수 있음</li>
+        <li>1/7 무렵 그믐 → 별 보기 최적</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer>운영시간·가격·투어 일정은 바뀔 수 있으니 출발 전 각 사이트에서 확인하세요.<br>지도 경로는 대략적인 운전 경로이며, 실제 길찾기는 구글맵 버튼을 이용하세요.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="routes.js"></script>
+<script>
+const HOME = {n:"Outrigger Kona Resort", lat:19.5610, lng:-155.9629};
+const DAYS = [
+ {id:"d1", date:"1/4", dow:"월", color:"#1f7a8c", title:"도착 · 장보기 · 거북이 해변 · 선셋", short:"코스트코 · 호노코하우 · 선셋",
+  why:"공항 → 숙소 가는 길에 마트와 거북이 해변이 모두 5~10분 거리. 장보고, 가볍게 걷고, 체크인 후 선셋까지만.",
+  stops:[
+   {t:"13:39", n:"코나 공항 (KOA) 도착", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"짐 찾고 렌트카 인수."},
+   {mv:"10분 · 남쪽으로"},
+   {t:"14:15", n:"Costco Kona · 장보기 + 늦은 점심", q:"Costco Wholesale Kailua-Kona", lat:19.6905,lng:-156.0215, k:"food", d:"물·과일·간식·맥주, 리프 세이프 선크림, 스노클 장비까지. 점심은 코스트코 포케(현지인도 인정) 또는 푸드코트. 주유도 여기가 제일 쌈.", tip:"한국 코스트코 회원카드 그대로 사용 가능. 회원 아니면 KTA Super Stores나 Target(코나 커먼스)"},
+   {mv:"5분"},
+   {t:"15:15", n:"칼로코-호노코하우 국립역사공원", q:"Kaloko-Honokohau National Historical Park", lat:19.6715,lng:-156.0250, k:"beach", d:"무료. 호노코하우 해변 따라 걸으면 바위 위에서 쉬는 거북이를 자주 봐요. 옛 하와이 양어장(아이오피오 피시트랩)도. 1시간 가볍게.", tip:"코스트코에서 산 포케를 여기 그늘에서 먹어도 좋아요"},
+   {mv:"25분 · 숙소"},
+   {t:"16:45", n:"아웃리거 코나 리조트 체크인", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"장 본 것 냉장고에 넣고 잠깐 휴식."},
+   {mv:"20분 · 코나 시내"},
+   {t:"17:30", n:"알리이 드라이브 선셋 산책", q:"Ali'i Drive Kailua-Kona", lat:19.6380,lng:-155.9925, k:"sight", d:"훌리헤에 궁전, 모쿠아이카우아 교회 앞 해안 산책로. 일몰 약 18:10."},
+   {mv:"5분"},
+   {t:"18:45", n:"Kona Brewing Co.", q:"Kona Brewing Hawaii Kailua-Kona", lat:19.6487,lng:-156.0009, k:"food", d:"첫날 저녁은 펍 피자 + 롱보드 라거로 가볍게."},
+   {mv:"20분 · 숙소"},
+   {t:"20:30", n:"숙소 · 일찍 취침", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"기운 남으면 호텔 바 Rays on the Bay에서 밤바다 만타 구경 (조명 켜지면 가끔 옴)."}
+  ]},
+ {id:"d2", date:"1/5", dow:"화", color:"#3f7d4e", title:"거북이 · 커피농장 · ⭐ 별 투어", short:"카할루우 · 도토루 농장 · 별 투어",
+  why:"오전엔 숙소 근처에서, 오후 2~3시부터는 별 투어. 투어는 22:30쯤 끝나 다음 날 10시 발표에 지장 없어요. 17시 의장 회의는 불참.",
+  stops:[
+   {t:"07:30", n:"카할루우 비치 스노클", q:"Kahaluu Beach Park", lat:19.5797,lng:-155.9676, k:"beach", d:"숙소에서 5분. 물 얕고 잔잔한 아침에 거북이가 가장 많아요.", tip:"리프 세이프 선크림만 · 거북이와 3m 이상 거리"},
+   {mv:"15분 · 코나 시내"},
+   {t:"09:45", n:"Island Lava Java", q:"Island Lava Java Kailua-Kona", lat:19.6352,lng:-155.9930, k:"food", d:"바다 보며 브런치. 코나 커피 한 잔."},
+   {mv:"15분 · 산 쪽으로"},
+   {t:"11:00", n:"도토루 마우카 메도우즈 커피농장", q:"Doutor Mauka Meadows Coffee Farm Holualoa", lat:19.6290,lng:-155.9475, k:"sight", d:"농장 산책 + 시음. 언덕 위라 코나 해안이 내려다보여요. 끝나면 홀루알로아 마을 갤러리 거리."},
+   {mv:"15분"},
+   {t:"12:45", n:"Ultimate Burger", q:"Ultimate Burger Kona Commons", lat:19.6447,lng:-155.9946, k:"food", d:"코나 커먼스. 빅아일랜드산 그래스페드 비프 버거."},
+   {mv:"20분 · 숙소에서 옷 갈아입기"},
+   {t:"14:30", n:"⭐ 마우나케아 별 투어 픽업", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"event", d:"Hawaii Forest & Trail / Mauna Kea Summit Adventures 등. 1인 $250~300, 저녁 포함인 경우 많음.", tip:"긴바지·운동화·장갑 필수 (패딩은 대여). 픽업 장소는 업체별 확인."},
+   {mv:"투어 차량 · 약 2시간"},
+   {t:"18:10", n:"마우나케아 정상 일몰 → 중턱 별 관측", q:"Maunakea Visitor Information Station", lat:19.7610,lng:-155.4560, k:"sight", d:"해발 4,200m 구름 위 일몰, 이후 중턱에서 망원경 관측. 그믐 무렵이라 은하수 기대.", tip:"정상 영하 · 고산병 주의 · 16세 미만/임산부/심장질환 제한"},
+   {mv:"투어 차량 귀가"},
+   {t:"22:30", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"바로 취침. 내일 8:30 출발."}
+  ]},
+ {id:"d3", date:"1/6", dow:"수", color:"#4b4f9e", title:"발표 · 코할라 해변 · 🌊 만타", short:"발표 · 하푸나 · 마우나케아 호텔 만타",
+  why:"발표장(힐튼 와이콜로아)에서 북쪽 15분이 하푸나·마우나케아 호텔. 오후엔 해변, 저녁엔 호텔 디너 후 조명 아래 만타 구경까지 한 동선.",
+  stops:[
+   {t:"08:30", n:"숙소 출발", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"호텔 조식 후 출발. 코나 시내 통과 출근길 감안."},
+   {mv:"50~60분 · 19번 도로 북쪽"},
+   {t:"10:00", n:"📢 발표 (10:00–11:30)", q:"Hilton Waikoloa Village", lat:19.9250,lng:-155.8870, k:"event", d:"힐튼 와이콜로아 빌리지. 리조트가 넓어 트램/보트로 이동하니 9:30까지 도착.", tip:"5일 17:00 미니트랙 의장 회의는 불참 예정"},
+   {mv:"5분"},
+   {t:"12:00", n:"Lava Lava Beach Club", q:"Lava Lava Beach Club Waikoloa", lat:19.9167,lng:-155.8890, k:"food", d:"A-Bay(아나에호오말루 베이) 모래 위 테이블에서 점심. 발표 끝난 기념."},
+   {mv:"20분 · 북쪽"},
+   {t:"13:30", n:"하푸나 비치", q:"Hapuna Beach State Recreation Area", lat:19.9910,lng:-155.8260, k:"beach", d:"빅아일랜드 대표 백사장. 수영·낮잠. 비거주자 입장·주차 요금 있음."},
+   {mv:"5분"},
+   {t:"17:00", n:"마우나케아 비치 호텔 · 카우나오아 비치", q:"Mauna Kea Beach Hotel", lat:20.0068,lng:-155.8236, k:"beach", d:"호텔 앞 초승달 해변에서 일몰 (약 18:10)."},
+   {t:"18:30", n:"Manta 디너 → 만타 포인트", q:"Manta Restaurant Mauna Kea Beach Hotel", lat:20.0085,lng:-155.8250, k:"food", d:"호텔 레스토랑 Manta에서 저녁. 19시 이후 북쪽 끝 포인트의 조명 아래로 만타가 들어와요.", tip:"일반 주차는 한정 → 디너 예약하면 주차 해결"},
+   {mv:"1시간 10분 · 숙소"},
+   {t:"21:30", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"내일 6:30 출발이니 일찍 취침."}
+  ]},
+ {id:"d4", date:"1/7", dow:"목", color:"#e2562b", title:"커피 · 피난처 · 블랙샌드 · 🌋 화산 트레일", short:"그린웰 · 호나우나우 · 푸날루우 · 화산",
+  why:"남쪽 일주. 아침에 그린웰 농장과 푸우호누아 오 호나우나우를 들르고, 오후에 킬라우에아 이키 트레일. 분화 중이면 해 진 뒤 용암 글로우까지.",
+  stops:[
+   {t:"07:00", n:"숙소 출발", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"호텔 조식 대신 그린웰 커피 + 빵집으로."},
+   {mv:"15분"},
+   {t:"07:45", n:"Greenwell Farms", q:"Greenwell Farms Kealakekua", lat:19.5011,lng:-155.9188, k:"food", d:"무료 농장 투어·시음 (보통 8시 오픈). 30~40분이면 충분.", tip:"오픈 시간 전날 확인"},
+   {mv:"20분 · 해안으로"},
+   {t:"08:45", n:"푸우호누아 오 호나우나우 (Place of Refuge)", q:"Puuhonua o Honaunau National Historical Park", lat:19.4217,lng:-155.9119, k:"sight", d:"옛 하와이 피난처. 목각 키이(신상), 왕실 어장, 해변 거북이. 1시간.", tip:"국립공원 입장료 별도 (차량당)"},
+   {mv:"1시간 30분 · 11번 도로 남쪽"},
+   {t:"10:30", n:"Punalu‘u Bake Shop", q:"Punaluu Bake Shop Naalehu", lat:19.0647,lng:-155.5866, k:"food", d:"미국 최남단 빵집. 타로·구아바 말라사다, 스윗브레드."},
+   {mv:"15분"},
+   {t:"11:00", n:"푸날루우 블랙샌드비치", q:"Punaluu Black Sand Beach", lat:19.1360,lng:-155.5050, k:"beach", d:"검은 모래 해변에 거북이가 올라와 쉬는 곳. 40분.", tip:"모래 반출 금지 · 거북이 접촉 금지"},
+   {mv:"45분 · 화산 국립공원"},
+   {t:"12:15", n:"Volcano House · The Rim", q:"Volcano House Hawaii Volcanoes National Park", lat:19.4308,lng:-155.2577, k:"food", d:"분화구 뷰 점심. 옆 킬라우에아 방문자센터에서 트레일 상태 확인.", tip:"공원 입장료 차량당 약 $30"},
+   {mv:"5분"},
+   {t:"13:30", n:"킬라우에아 이키 트레일", q:"Kilauea Iki Trailhead", lat:19.4168,lng:-155.2430, k:"sight", d:"6.4km 순환, 2~3시간. 숲길로 내려가 굳은 용암 호수 바닥을 가로질러요.", tip:"트레킹화 · 물 · 방풍 재킷 (해발 1,200m, 10~15°C)"},
+   {mv:"3분"},
+   {t:"16:15", n:"나후쿠 용암동굴", q:"Nahuku Thurston Lava Tube", lat:19.4136,lng:-155.2390, k:"sight", d:"양치식물 숲 속 용암동굴 15분 산책."},
+   {mv:"10분 · 볼케이노 빌리지"},
+   {t:"17:00", n:"Thai Thai (볼케이노 빌리지)", q:"Thai Thai Restaurant Volcano Hawaii", lat:19.4320,lng:-155.2350, k:"food", d:"이른 저녁. 대안: Café Ono, Kīlauea Lodge."},
+   {mv:"10분"},
+   {t:"18:30", n:"우에카후나 전망대 · 용암 글로우", q:"Uekahuna Overlook", lat:19.4206,lng:-155.2884, k:"sight", d:"분화 중이면 어두워진 뒤 할레마우마우 분화구가 붉게 빛나요. 분화가 없으면 생략하고 일찍 출발.", tip:"전날 USGS·NPS에서 분화 상태 확인"},
+   {mv:"2시간 15분 · 11번 도로 귀환 (야간 운전 주의)"},
+   {t:"21:15", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"긴 하루. 바로 취침."}
+  ]},
+ {id:"d5", date:"1/8", dow:"금", color:"#1a8f6b", title:"힐로 당일치기 · 마지막 선셋", short:"레인보우 · 아카카 · 수이산 · 선셋 디너",
+  why:"새들 로드로 힐로 왕복. 무지개는 아침 해가 들 때 잘 생겨서 레인보우 폭포를 제일 먼저. 별 투어가 취소됐다면 이날 저녁이 예비일 (그땐 힐로를 일찍 마무리).",
+  stops:[
+   {t:"07:30", n:"숙소 출발", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"새들 로드(200번) — 마우나케아·마우나로아 사이 고원을 가로질러요."},
+   {mv:"1시간 45분"},
+   {t:"09:15", n:"레인보우 폭포", q:"Rainbow Falls Hilo", lat:19.7192,lng:-155.1080, k:"sight", d:"10시 전, 해가 폭포 물안개에 비칠 때 무지개. 20분."},
+   {mv:"25분 · 북쪽"},
+   {t:"10:00", n:"아카카 폭포", q:"Akaka Falls State Park", lat:19.8538,lng:-155.1522, k:"sight", d:"135m 폭포까지 열대우림 순환로 30~40분.", tip:"비거주자 입장료 + 주차비"},
+   {mv:"15분"},
+   {t:"11:00", n:"오노메아 시닉 드라이브", q:"Onomea Scenic Drive", lat:19.8110,lng:-155.0940, k:"sight", d:"정글 터널 같은 6km 옛길. 해안 전망 포인트에서 잠깐 정차."},
+   {mv:"15분"},
+   {t:"11:45", n:"Suisan Fish Market", q:"Suisan Fish Market Hilo", lat:19.7253,lng:-155.0827, k:"food", d:"힐로 포케 대표. 포장해서 바로 옆 공원에서 먹기.", tip:"일요일 휴무 · 금요일은 영업"},
+   {mv:"도보 5분"},
+   {t:"12:30", n:"릴리우오칼라니 가든 · 코코넛 아일랜드", q:"Liliuokalani Gardens Hilo", lat:19.7250,lng:-155.0720, k:"sight", d:"일본식 정원과 힐로 베이 산책."},
+   {mv:"5분 · 다운타운"},
+   {t:"13:15", n:"힐로 다운타운 · Two Ladies Kitchen", q:"Two Ladies Kitchen Hilo", lat:19.7230,lng:-155.0870, k:"food", d:"딸기 모찌 포장. 근처 힐로 파머스 마켓(금요일은 소규모)과 옛 거리 구경."},
+   {mv:"5분"},
+   {t:"14:00", n:"Big Island Candies", q:"Big Island Candies Hilo", lat:19.7183,lng:-155.0647, k:"food", d:"초콜릿 디핑 쇼트브레드 — 선물 쇼핑은 여기서."},
+   {mv:"1시간 45분 · 새들 로드"},
+   {t:"16:30", n:"숙소 · 짐 정리", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"내일 새벽 출발 대비 짐 미리 싸기."},
+   {mv:"20분"},
+   {t:"17:45", n:"Huggo’s on the Rocks · 선셋 디너", q:"Huggo's on the Rocks Kailua-Kona", lat:19.6380,lng:-155.9925, k:"food", d:"마지막 밤. 바다 바로 앞에서 일몰 보며 저녁.", tip:"선셋 시간대 예약 권장"},
+   {mv:"20분"},
+   {t:"20:30", n:"숙소 · 취침", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"알람 5:30."}
+  ]},
+ {id:"d6", date:"1/9", dow:"토", color:"#7a8b97", title:"출국", short:"05:30 기상 · 08:53 출발",
+  why:"코나 → 호놀룰루(T1) 도착 후 국제선(T2)으로 이동, 환승 1시간 53분. 위키위키 셔틀 또는 도보 10분.",
+  stops:[
+   {t:"06:00", n:"숙소 체크아웃", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"주유는 전날 해두기."},
+   {mv:"35분"},
+   {t:"06:45", n:"렌트카 반납 · 코나 공항", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"08:53 KE7748 → HNL 09:47 → 11:40 KE054 → 인천 1/10 17:35.", tip:"짐은 인천까지 연결되는지 체크인 때 확인"}
+  ]}
+];
+
+const KIND = {food:["food","맛집"],sight:["sight","관광"],event:["event","일정"],beach:["beach","해변"],home:["event","숙소"]};
+const gq = q => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+function dirUrl(stops){
+  const p = stops.filter(s=>!s.mv);
+  const pts = []; p.forEach(s=>{const k=s.lat+","+s.lng; if(pts[pts.length-1]!==k) pts.push(k);});
+  const o=pts[0], d=pts[pts.length-1], w=pts.slice(1,-1).slice(0,8);
+  return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+o+"&destination="+d+(w.length?"&waypoints="+encodeURIComponent(w.join("|")):"");
+}
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// tabs + overview
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = '<a class="tab on" href="#overview">전체</a>' + DAYS.map(d=>`<a class="tab" href="#${d.id}">${d.date}(${d.dow})</a>`).join("") + '<a class="tab" href="#food">맛집</a><a class="tab" href="#tips">준비물</a>';
+document.getElementById("ov").innerHTML = DAYS.map(d=>`<a class="ovrow" href="#${d.id}"><span class="ovdot" style="background:${d.color}"></span><span class="d">${d.date}(${d.dow})</span><span class="t"><b>${esc(d.title)}</b></span></a>`).join("");
+
+// day sections
+document.getElementById("days").innerHTML = DAYS.map(d=>{
+  let n=0;
+  const items = d.stops.map(s=>{
+    if(s.mv) return `<li class="st move"><span class="num move">↓</span><div class="box"><p>🚗 ${esc(s.mv)}</p></div></li>`;
+    n++; const [cls,label]=KIND[s.k];
+    return `<li class="st"><span class="num" style="background:${s.k==="home"?"#0f2a3d":d.color}">${s.k==="home"?"⌂":n}</span><div class="box">
+      <div class="time">${s.t}</div><h3>${esc(s.n)} <span class="tag ${cls}">${label}</span></h3>
+      <p>${esc(s.d)}</p>${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
+      <a class="go" href="${gq(s.q)}" target="_blank" rel="noopener">📍 구글맵에서 열기</a></div></li>`;
+  }).join("");
+  const km = (window.ROUTES&&ROUTES[d.id])?ROUTES[d.id].km:null;
+  return `<section id="${d.id}">
+    <div class="dayhead"><div><span class="badge" style="background:${d.color}">DAY ${DAYS.indexOf(d)+1} · ${d.date}(${d.dow})</span><h2>${esc(d.title)}</h2></div>
+    ${km?`<div class="daystat">운전 약 ${km}km</div>`:""}</div>
+    <div class="why">${esc(d.why)}</div>
+    <div id="map-${d.id}" class="map"></div>
+    <div class="btns"><a class="btn" href="${dirUrl(d.stops)}" target="_blank" rel="noopener">🧭 이날 경로 구글맵 길찾기</a></div>
+    <ol class="tl">${items}</ol></section>`;
+}).join("");
+
+// maps
+const tiles = () => L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:"abcd",maxZoom:19});
+function pin(label,color,home){return L.divIcon({className:"",html:`<div class="pin${home?" home":""}" style="background:${color}">${label}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
+const opts = {scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomControl:true};
+
+const ov = L.map("ovmap",opts); tiles().addTo(ov);
+const all=[];
+DAYS.forEach(d=>{ const r=ROUTES[d.id]; if(r){ L.polyline(r.c,{color:d.color,weight:4,opacity:.85}).addTo(ov).bindPopup(`${d.date} ${d.title}`); all.push(...r.c);} });
+L.marker([HOME.lat,HOME.lng],{icon:pin("⌂","#0f2a3d",true)}).addTo(ov).bindPopup("숙소 · 아웃리거 코나");
+ov.fitBounds(all,{padding:[14,14]});
+
+DAYS.forEach(d=>{
+  const m=L.map("map-"+d.id,opts); tiles().addTo(m);
+  const r=ROUTES[d.id]; const b=[];
+  if(r){L.polyline(r.c,{color:"#fff",weight:7,opacity:.9}).addTo(m);L.polyline(r.c,{color:d.color,weight:4}).addTo(m);b.push(...r.c);}
+  let n=0;
+  d.stops.forEach(s=>{ if(s.mv) return; n++; b.push([s.lat,s.lng]);
+    if(s.k==="home") L.marker([s.lat,s.lng],{icon:pin("⌂","#0f2a3d",true),zIndexOffset:-100}).addTo(m).bindPopup(esc(s.n));
+    else L.marker([s.lat,s.lng],{icon:pin(n,d.color)}).addTo(m).bindPopup(`<b>${n}. ${esc(s.n)}</b><br>${s.t}`);
+  });
+  m.fitBounds(b,{padding:[22,22]});
+});
+
+// active tab on scroll
+const links=[...tabs.querySelectorAll(".tab")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=tabs.querySelector(".on");on&&on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});}})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
