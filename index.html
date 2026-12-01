@@ -33,7 +33,7 @@ a{color:var(--sea)}
 
 /* tabs */
 .tabs{position:sticky;top:0;z-index:1000;background:#faf6efee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;position:relative;scroll-behavior:smooth}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -141,15 +141,17 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
     <p class="sub">★ = 일정에 넣은 곳 · 나머지는 대안</p>
     <div class="grid">
       <div class="fcard"><h3>🏝️ 코나 · 케아우호우</h3><ul>
-        <li>★ <b>Costco Kona</b> — 1/4 장보기 + 포케 (공항 근처)</li>
+        <li>★ <b>KTA Super Stores</b> — 1/4 로컬 마트 포케, 소량 구매</li>
+        <li>★ <b>Kenichi Pacific</b> — 숙소 3분, 퓨전 스시 (해피아워)</li>
         <li><b>Da Poke Shack</b> — 포케 맛집, 오후 품절 잦음 (힐로에선 수이산으로)</li>
         <li>★ <b>Ultimate Burger</b> — 코나 커먼스, 현지 소고기 버거</li>
         <li>★ <b>Island Lava Java</b> — 바다 보며 브런치</li>
-        <li>★ <b>Kona Brewing Co.</b> — 펍 피자 + 수제맥주</li>
+        <li><b>Kona Brewing Co.</b> — 펍 피자 + 수제맥주</li>
         <li>★ <b>Huggo’s on the Rocks</b> — 바다 바로 앞 선셋 디너</li>
         <li>★ <b>Rays on the Bay</b> — 숙소 안, 밤에 만타 조명</li>
         <li>★ <b>Kope Lani</b> — 코나 커피 아이스크림</li>
         <li><b>Big Island Grill</b> — 로코모코·플레이트 런치</li>
+        <li><b>Costco Kona</b> — 포케 맛있지만 대용량 · 주유는 가장 저렴(회원)</li>
       </ul></div>
       <div class="fcard"><h3>🌴 와이콜로아 · 코할라</h3><ul>
         <li>★ <b>Lava Lava Beach Club</b> — A-Bay 해변 테이블</li>
@@ -211,22 +213,24 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
 <script>
 const HOME = {n:"Outrigger Kona Resort", lat:19.5610, lng:-155.9629};
 const DAYS = [
- {id:"d1", date:"1/4", dow:"월", color:"#1f7a8c", title:"도착 · 장보기 · 거북이 해변 · 선셋", short:"코스트코 · 호노코하우 · 선셋",
-  why:"공항 → 숙소 가는 길에 마트와 거북이 해변이 모두 5~10분 거리. 장보고, 가볍게 걷고, 체크인 후 선셋까지만.",
+ {id:"d1", date:"1/4", dow:"월", color:"#1f7a8c", title:"도착 · 거북이 해변 · KTA·타겟 장보기", short:"호노코하우 · KTA 포케 · 타겟 · 숙소 선셋",
+  why:"공항에서 숙소까지 남쪽으로 내려가는 길에 해변 → 마트 → 숙소 순서라 되돌아가는 길이 없어요. 장보기는 코스트코 대신 소량 단위인 로컬 마트 KTA + 타겟. 저녁은 숙소 근처에서 끝내 운전 최소화.",
   stops:[
-   {t:"13:39", n:"코나 공항 (KOA) 도착", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"짐 찾고 렌트카 인수."},
-   {mv:"10분 · 남쪽으로"},
-   {t:"14:15", n:"Costco Kona · 장보기 + 늦은 점심", q:"Costco Wholesale Kailua-Kona", lat:19.6905,lng:-156.0215, k:"food", d:"물·과일·간식·맥주, 리프 세이프 선크림, 스노클 장비까지. 점심은 코스트코 포케(현지인도 인정) 또는 푸드코트. 주유도 여기가 제일 쌈.", tip:"한국 코스트코 회원카드 그대로 사용 가능. 회원 아니면 KTA Super Stores나 Target(코나 커먼스)"},
-   {mv:"5분"},
-   {t:"15:15", n:"칼로코-호노코하우 국립역사공원", q:"Kaloko-Honokohau National Historical Park", lat:19.6715,lng:-156.0250, k:"beach", d:"무료. 호노코하우 해변 따라 걸으면 바위 위에서 쉬는 거북이를 자주 봐요. 옛 하와이 양어장(아이오피오 피시트랩)도. 1시간 가볍게.", tip:"코스트코에서 산 포케를 여기 그늘에서 먹어도 좋아요"},
-   {mv:"25분 · 숙소"},
-   {t:"16:45", n:"아웃리거 코나 리조트 체크인", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"장 본 것 냉장고에 넣고 잠깐 휴식."},
-   {mv:"20분 · 코나 시내"},
-   {t:"17:30", n:"알리이 드라이브 선셋 산책", q:"Ali'i Drive Kailua-Kona", lat:19.6380,lng:-155.9925, k:"sight", d:"훌리헤에 궁전, 모쿠아이카우아 교회 앞 해안 산책로. 일몰 약 18:10."},
-   {mv:"5분"},
-   {t:"18:45", n:"Kona Brewing Co.", q:"Kona Brewing Hawaii Kailua-Kona", lat:19.6487,lng:-156.0009, k:"food", d:"첫날 저녁은 펍 피자 + 롱보드 라거로 가볍게."},
+   {t:"13:39", n:"코나 공항 (KOA) 도착", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"야외 공항이라 바로 하와이 공기. 렌트카 셔틀 타고 차 인수까지 30분쯤.", tip:"호놀룰루 환승 대기 3시간 동안 공항에서 점심 해결해 두면 오후가 편해요"},
+   {mv:"10분 · 남쪽으로 (19번 도로)"},
+   {t:"14:20", n:"칼로코-호노코하우 · 호노코하우 해변", q:"Honokohau Beach Kaloko-Honokohau National Historical Park", lat:19.6715,lng:-156.0250, k:"beach", d:"무료 국립역사공원. 호노코하우 항구 쪽 주차장에서 5분 걸으면 해변. 남쪽으로 걸어가면 옛 양어장(아이오피오 피시트랩) 주변 바위에 거북이가 자주 올라와 쉬어요. 물에 발 담그며 1시간.", tip:"샌들 OK · 거북이 3m 이상 · 그늘 거의 없으니 모자"},
+   {mv:"10분 · 코나 시내"},
+   {t:"15:35", n:"KTA Super Stores · 포케 늦은 점심 + 장보기", q:"KTA Super Stores Kailua-Kona", lat:19.6449,lng:-155.9918, k:"food", d:"하와이 로컬 체인 마트. 델리의 포케 코너에서 1/4파운드(약 110g)씩 골라 담을 수 있어 둘이 맛보기 딱 좋아요. 아히 쇼유, 스파이시 아히, 타코(문어) 포케 + 무스비. 식료품도 소포장.", tip:"장보기 리스트: 물·이온음료, 과일(파파야·파인애플), 그래놀라바·과자, 컵라면, 맥주(Big Wave·Longboard), 마카다미아(선물용은 마지막 날 힐로에서)"},
+   {mv:"2분 · 같은 상권"},
+   {t:"16:15", n:"Target Kona · 여행 준비물", q:"Target Kailua-Kona", lat:19.6455,lng:-155.9973, k:"sight", d:"KTA에서 없는 생활용품은 여기서. 바로 옆이 얼티밋 버거(1/5 점심)라 동선 미리 익혀두기.", tip:"타겟 리스트: 리프 세이프 선크림, 스노클 세트(마스크+스노클 $25~40), 아쿠아슈즈, 접이식 쿨러백(1/7 화산 날 물·간식), 비치타월"},
    {mv:"20분 · 숙소"},
-   {t:"20:30", n:"숙소 · 일찍 취침", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"기운 남으면 호텔 바 Rays on the Bay에서 밤바다 만타 구경 (조명 켜지면 가끔 옴)."}
+   {t:"17:00", n:"아웃리거 코나 리조트 체크인", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"짐 풀고 장 본 것 냉장고에. 샤워 후 바로 선셋 보러 나가기."},
+   {mv:"도보"},
+   {t:"17:50", n:"숙소 바닷가 용암 바위 선셋", q:"Keauhou Bay", lat:19.5610,lng:-155.9629, k:"sight", d:"리조트가 바다 쪽으로 툭 튀어나와 있어 바위 해안에서 정면으로 해가 져요. 일몰 약 18:10. 첫날은 멀리 안 나가고 여기서."},
+   {mv:"3분 · 케아우호우 쇼핑센터"},
+   {t:"18:40", n:"Kenichi Pacific · 저녁", q:"Kenichi Pacific Kailua-Kona", lat:19.5640,lng:-155.9600, k:"food", d:"숙소에서 3분. 퍼시픽 퓨전 스시·롤과 미소 버터피시. 해피아워(이른 저녁)엔 롤·안주가 저렴해요.", tip:"예약 권장 · 피곤하면 KTA 포케 넉넉히 사서 방에서 맥주와 함께"},
+   {mv:"3분"},
+   {t:"20:00", n:"숙소 · 일찍 취침", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"내일 7:30 카할루우 스노클. 기운 남으면 호텔 바 Rays on the Bay 조명 아래 만타 구경 (오는 날도 있고 안 오는 날도)."}
   ]},
  {id:"d2", date:"1/5", dow:"화", color:"#3f7d4e", title:"거북이 · 커피농장 · ⭐ 별 투어", short:"카할루우 · 도토루 농장 · 별 투어",
   why:"오전엔 숙소 근처에서, 오후 2~3시부터는 별 투어. 투어는 22:30쯤 끝나 다음 날 10시 발표에 지장 없어요. 17시 의장 회의는 불참.",
@@ -259,7 +263,7 @@ const DAYS = [
    {t:"17:00", n:"마우나케아 비치 호텔 · 카우나오아 비치", q:"Mauna Kea Beach Hotel", lat:20.0068,lng:-155.8236, k:"beach", d:"호텔 앞 초승달 해변에서 일몰 (약 18:10)."},
    {t:"18:30", n:"Manta 디너 → 만타 포인트", q:"Manta Restaurant Mauna Kea Beach Hotel", lat:20.0085,lng:-155.8250, k:"food", d:"호텔 레스토랑 Manta에서 저녁. 19시 이후 북쪽 끝 포인트의 조명 아래로 만타가 들어와요.", tip:"일반 주차는 한정 → 디너 예약하면 주차 해결"},
    {mv:"1시간 10분 · 숙소"},
-   {t:"21:30", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"내일 6:30 출발이니 일찍 취침."}
+   {t:"21:30", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"내일 7:00 출발이니 일찍 취침."}
   ]},
  {id:"d4", date:"1/7", dow:"목", color:"#e2562b", title:"커피 · 피난처 · 블랙샌드 · 🌋 화산 트레일", short:"그린웰 · 호나우나우 · 푸날루우 · 화산",
   why:"남쪽 일주. 아침에 그린웰 농장과 푸우호누아 오 호나우나우를 들르고, 오후에 킬라우에아 이키 트레일. 분화 중이면 해 진 뒤 용암 글로우까지.",
@@ -397,7 +401,12 @@ DAYS.forEach(d=>{
 
 // active tab on scroll
 const links=[...tabs.querySelectorAll(".tab")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=tabs.querySelector(".on");on&&on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});}})},{rootMargin:"-45% 0px -50% 0px"});
+// 탭 줄만 가로로 스크롤 (scrollIntoView는 페이지 세로 스크롤까지 건드려 모바일에서 스와이프가 멈춤)
+let cur="";
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting||e.target.id===cur)return;cur=e.target.id;
+  links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+  const on=tabs.querySelector(".on"); if(on) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth-on.offsetWidth)/2;
+})},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("main section").forEach(s=>io.observe(s));
 </script>
 </body>
