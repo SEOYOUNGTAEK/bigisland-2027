@@ -140,7 +140,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
         <li>★ <b>Island Lava Java</b> — 바다 보며 브런치</li>
         <li>★ <b>Kona Brewing Co.</b> — 펍 피자 + 수제맥주</li>
         <li>★ <b>Huggo’s on the Rocks</b> — 바다 바로 앞 선셋 디너</li>
-        <li><b>Rays on the Bay</b> — 숙소 안, 밤에 만타 조명</li>
+        <li>★ <b>Rays on the Bay</b> — 숙소 안, 밤에 만타 조명</li>
+        <li>★ <b>Kope Lani</b> — 코나 커피 아이스크림</li>
         <li><b>Big Island Grill</b> — 로코모코·플레이트 런치</li>
       </ul></div>
       <div class="fcard"><h3>🌴 와이콜로아 · 코할라</h3><ul>
@@ -152,9 +153,9 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
       <div class="fcard"><h3>🌋 화산 가는 길</h3><ul>
         <li>★ <b>Greenwell Farms</b> — 무료 시음 커피</li>
         <li>★ <b>Punalu‘u Bake Shop</b> — 미국 최남단 빵집, 말라사다</li>
-        <li>★ <b>Volcano House · The Rim</b> — 분화구 뷰 점심</li>
-        <li>★ <b>Thai Thai</b> — 볼케이노 빌리지 저녁</li>
-        <li><b>Café Ono / Kīlauea Lodge</b> — 대안</li>
+        <li>★ <b>Café Ono</b> — 볼케이노 빌리지 점심</li>
+        <li>★ <b>Volcano House · The Rim</b> — 분화구 뷰 디너 (밤엔 글로우)</li>
+        <li><b>Thai Thai / Kīlauea Lodge</b> — 대안</li>
       </ul></div>
       <div class="fcard"><h3>🌧️ 힐로</h3><ul>
         <li>★ <b>Suisan Fish Market</b> — 포케 (일요일 휴무)</li>
@@ -180,6 +181,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
       <div class="fcard"><h3>📌 미리 예약·확인</h3><ul class="check">
         <li>☐ 별 투어 1/5 예약 (무료 취소 상품 + 1/8 예비)</li>
         <li>☐ 마우나케아 호텔 Manta 1/6 저녁 예약 → 주차 해결</li>
+        <li>☐ Volcano House The Rim 1/7 창가 디너 예약</li>
         <li>☐ Huggo’s 1/8 선셋 디너 예약</li>
         <li>☐ 1/6 밤, 다음 날 화산 가기 전 <a href="https://www.usgs.gov/volcanoes/kilauea" target="_blank">USGS 킬라우에아</a> 분화 상태</li>
         <li>☐ <a href="https://www.nps.gov/havo/" target="_blank">화산 국립공원</a> 트레일 폐쇄 여부</li>
@@ -264,18 +266,20 @@ const DAYS = [
    {t:"10:30", n:"Punalu‘u Bake Shop", q:"Punaluu Bake Shop Naalehu", lat:19.0647,lng:-155.5866, k:"food", d:"미국 최남단 빵집. 타로·구아바 말라사다, 스윗브레드."},
    {mv:"15분"},
    {t:"11:00", n:"푸날루우 블랙샌드비치", q:"Punaluu Black Sand Beach", lat:19.1360,lng:-155.5050, k:"beach", d:"검은 모래 해변에 거북이가 올라와 쉬는 곳. 40분.", tip:"모래 반출 금지 · 거북이 접촉 금지"},
-   {mv:"45분 · 화산 국립공원"},
-   {t:"12:15", n:"Volcano House · The Rim", q:"Volcano House Hawaii Volcanoes National Park", lat:19.4308,lng:-155.2577, k:"food", d:"분화구 뷰 점심. 옆 킬라우에아 방문자센터에서 트레일 상태 확인.", tip:"공원 입장료 차량당 약 $30"},
-   {mv:"5분"},
-   {t:"13:30", n:"킬라우에아 이키 트레일", q:"Kilauea Iki Trailhead", lat:19.4168,lng:-155.2430, k:"sight", d:"6.4km 순환, 2~3시간. 숲길로 내려가 굳은 용암 호수 바닥을 가로질러요.", tip:"트레킹화 · 물 · 방풍 재킷 (해발 1,200m, 10~15°C)"},
+   {mv:"45분 · 볼케이노 빌리지"},
+   {t:"12:15", n:"Café Ono (볼케이노 빌리지)", q:"Cafe Ono Volcano Hawaii", lat:19.4290,lng:-155.2140, k:"food", d:"정원 속 작은 카페에서 가벼운 점심. 공원 입구 바로 앞. 대안: Thai Thai.", tip:"공원 입장료 차량당 약 $30 · 방문자센터에서 트레일 상태 확인"},
+   {mv:"10분 · 화산 국립공원"},
+   {t:"13:15", n:"킬라우에아 이키 트레일", q:"Kilauea Iki Trailhead", lat:19.4168,lng:-155.2430, k:"sight", d:"6.4km 순환, 2~3시간. 숲길로 내려가 굳은 용암 호수 바닥을 가로질러요.", tip:"트레킹화 · 물 · 방풍 재킷 (해발 1,200m, 10~15°C)"},
    {mv:"3분"},
-   {t:"16:15", n:"나후쿠 용암동굴", q:"Nahuku Thurston Lava Tube", lat:19.4136,lng:-155.2390, k:"sight", d:"양치식물 숲 속 용암동굴 15분 산책."},
-   {mv:"10분 · 볼케이노 빌리지"},
-   {t:"17:00", n:"Thai Thai (볼케이노 빌리지)", q:"Thai Thai Restaurant Volcano Hawaii", lat:19.4320,lng:-155.2350, k:"food", d:"이른 저녁. 대안: Café Ono, Kīlauea Lodge."},
+   {t:"16:00", n:"나후쿠 용암동굴", q:"Nahuku Thurston Lava Tube", lat:19.4136,lng:-155.2390, k:"sight", d:"양치식물 숲 속 용암동굴 15분 산책."},
+   {mv:"5분"},
+   {t:"16:45", n:"스팀 벤트 · 유황 언덕", q:"Steam Vents Hawaii Volcanoes National Park", lat:19.4317,lng:-155.2640, k:"sight", d:"땅에서 김이 솟는 분화구 가장자리 산책 20분. 해 질 녘 분화구 전경."},
+   {mv:"3분"},
+   {t:"17:30", n:"Volcano House · The Rim 디너", q:"Volcano House Hawaii Volcanoes National Park", lat:19.4308,lng:-155.2577, k:"food", d:"분화구 바로 위 레스토랑. 창가 자리에서 일몰을 보고, 어두워지면 분화 중일 때 창밖으로 붉은 글로우가 보여요. 식후 옆 Uncle George’s Lounge에서 따뜻한 음료 한 잔.", tip:"창가 자리 예약 · 대안: Kīlauea Lodge (벽난로)"},
    {mv:"10분"},
-   {t:"18:30", n:"우에카후나 전망대 · 용암 글로우", q:"Uekahuna Overlook", lat:19.4206,lng:-155.2884, k:"sight", d:"분화 중이면 어두워진 뒤 할레마우마우 분화구가 붉게 빛나요. 분화가 없으면 생략하고 일찍 출발.", tip:"전날 USGS·NPS에서 분화 상태 확인"},
-   {mv:"2시간 15분 · 11번 도로 귀환 (야간 운전 주의)"},
-   {t:"21:15", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"긴 하루. 바로 취침."}
+   {t:"19:00", n:"우에카후나 전망대 · 용암 글로우 + 별", q:"Uekahuna Overlook", lat:19.4206,lng:-155.2884, k:"sight", d:"분화 중이면 할레마우마우 분화구가 붉게 빛나요. 분화가 없어도 그믐 무렵이라 화산 위 밤하늘이 압도적. 별 투어 못 갔다면 여기서 대신.", tip:"손전등(폰 라이트) · 패딩 · 전날 USGS·NPS 분화 상태 확인"},
+   {mv:"2시간 15분 · 11번 도로 귀환 (야간 운전 주의, 교대 운전)"},
+   {t:"22:00", n:"숙소 도착", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"긴 하루. 내일은 7:30 출발이라 바로 취침."}
   ]},
  {id:"d5", date:"1/8", dow:"금", color:"#1a8f6b", title:"힐로 당일치기 · 마지막 선셋", short:"레인보우 · 아카카 · 수이산 · 선셋 디너",
   why:"새들 로드로 힐로 왕복. 무지개는 아침 해가 들 때 잘 생겨서 레인보우 폭포를 제일 먼저. 별 투어가 취소됐다면 이날 저녁이 예비일 (그땐 힐로를 일찍 마무리).",
@@ -298,9 +302,11 @@ const DAYS = [
    {mv:"1시간 45분 · 새들 로드"},
    {t:"16:30", n:"숙소 · 짐 정리", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"내일 새벽 출발 대비 짐 미리 싸기."},
    {mv:"20분"},
-   {t:"17:45", n:"Huggo’s on the Rocks · 선셋 디너", q:"Huggo's on the Rocks Kailua-Kona", lat:19.6380,lng:-155.9925, k:"food", d:"마지막 밤. 바다 바로 앞에서 일몰 보며 저녁.", tip:"선셋 시간대 예약 권장"},
-   {mv:"20분"},
-   {t:"20:30", n:"숙소 · 취침", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"알람 5:30."}
+   {t:"17:45", n:"Huggo’s on the Rocks · 선셋 디너", q:"Huggo's on the Rocks Kailua-Kona", lat:19.6380,lng:-155.9925, k:"food", d:"마지막 밤. 모래 위 테이블에서 일몰 보며 저녁. 해 지면 라이브 하와이안 음악이 시작돼요.", tip:"선셋 시간대 예약 권장 · 루아우를 원하면 대신 코나 시내 호텔 루아우(금요일 운영 여부 확인)"},
+   {mv:"도보"},
+   {t:"19:30", n:"알리이 드라이브 밤 산책 · 디저트", q:"Kope Lani Kailua-Kona", lat:19.6395,lng:-155.9969, k:"food", d:"방파제 따라 밤바다 산책. Kope Lani에서 코나 커피 아이스크림이나 Lappert’s 셰이브 아이스로 마무리. 기념품 가게도 늦게까지 열어요."},
+   {mv:"20분 · 숙소"},
+   {t:"20:30", n:"Rays on the Bay · 마지막 만타", q:"Rays on the Bay Outrigger Kona", lat:19.5610,lng:-155.9629, k:"home", d:"숙소 안 바. 조명 켜진 바다 앞에서 칵테일 한 잔 하며 만타 구경으로 여행 마무리. 끝나면 바로 방으로.", tip:"알람 5:30 · 짐은 오후에 싸 두기"}
   ]},
  {id:"d6", date:"1/9", dow:"토", color:"#7a8b97", title:"출국", short:"05:30 기상 · 08:53 출발",
   why:"코나 → 호놀룰루(T1) 도착 후 국제선(T2)으로 이동, 환승 1시간 53분. 위키위키 셔틀 또는 도보 10분.",
