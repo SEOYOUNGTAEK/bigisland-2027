@@ -92,6 +92,13 @@ h2{font-size:21px;margin:0 0 4px;font-weight:800}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px}
 .leaflet-container{font-family:inherit}
+.mapwrap{position:relative}
+.mapwrap.big{margin-bottom:12px}
+.mapwrap.big .map{margin-bottom:0}
+/* 잠긴 지도: 손가락이 지도 위에서 시작해도 페이지가 스크롤되게 */
+.mapwrap.locked .leaflet-container,.mapwrap.locked .leaflet-container *{touch-action:pan-y!important}
+.maptoggle{position:absolute;right:10px;bottom:28px;z-index:500;border:0;border-radius:999px;padding:7px 12px;font:700 12px Pretendard,system-ui,sans-serif;background:#0f2a3dE6;color:#fff;box-shadow:0 2px 6px #0004}
+.mapwrap:not(.locked) .maptoggle{background:var(--lava)}
 .pin{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px #0005}
 .pin.home{background:#0f2a3d!important;font-size:13px}
 </style>
@@ -356,16 +363,28 @@ document.getElementById("days").innerHTML = DAYS.map(d=>{
 // maps
 const tiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19});
 function pin(label,color,home){return L.divIcon({className:"",html:`<div class="pin${home?" home":""}" style="background:${color}">${label}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
-const opts = {scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomControl:true};
+const opts = {scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,zoomControl:true};
+// 지도는 기본 잠금 → 페이지 스크롤 방해 X. 버튼으로 잠금 해제
+function lockable(m){
+  const el=m.getContainer(), wrap=document.createElement("div");
+  wrap.className="mapwrap locked"+(el.classList.contains("big")?" big":"");
+  el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
+  const b=document.createElement("button"); b.className="maptoggle"; b.textContent="✋ 지도 움직이기"; wrap.appendChild(b);
+  const H=["dragging","touchZoom","doubleClickZoom"];
+  b.onclick=()=>{const lock=!wrap.classList.contains("locked");
+    wrap.classList.toggle("locked",lock); H.forEach(h=>m[h][lock?"disable":"enable"]());
+    b.textContent=lock?"✋ 지도 움직이기":"🔒 지도 고정"; };
+  return m;
+}
 
-const ov = L.map("ovmap",opts); tiles().addTo(ov);
+const ov = lockable(L.map("ovmap",opts)); tiles().addTo(ov);
 const all=[];
 DAYS.forEach(d=>{ const r=ROUTES[d.id]; if(r){ L.polyline(r.c,{color:d.color,weight:4,opacity:.85}).addTo(ov).bindPopup(`${d.date} ${d.title}`); all.push(...r.c);} });
 L.marker([HOME.lat,HOME.lng],{icon:pin("⌂","#0f2a3d",true)}).addTo(ov).bindPopup("숙소 · 아웃리거 코나");
 ov.fitBounds(all,{padding:[14,14]});
 
 DAYS.forEach(d=>{
-  const m=L.map("map-"+d.id,opts); tiles().addTo(m);
+  const m=lockable(L.map("map-"+d.id,opts)); tiles().addTo(m);
   const r=ROUTES[d.id]; const b=[];
   if(r){L.polyline(r.c,{color:"#fff",weight:7,opacity:.9}).addTo(m);L.polyline(r.c,{color:d.color,weight:4}).addTo(m);b.push(...r.c);}
   let n=0;
