@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>빅아일랜드 2027.1 · 여행 일정</title>
 <meta name="theme-color" content="#0f2a3d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌋</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -100,6 +102,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
 .maptoggle{position:absolute;right:10px;bottom:28px;z-index:500;border:0;border-radius:999px;padding:7px 12px;font:700 12px Pretendard,system-ui,sans-serif;background:#0f2a3dE6;color:#fff;box-shadow:0 2px 6px #0004}
 .mapwrap:not(.locked) .maptoggle{background:var(--lava)}
 .pin{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px #0005}
+.offline{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;font-weight:600;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:999px;padding:5px 11px;position:relative;z-index:1}
 .pin.home{background:#0f2a3d!important;font-size:13px}
 </style>
 </head>
@@ -114,6 +117,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
       <div class="flight"><b>가는 편 1/4</b>ICN 20:50 → HNL 09:40<br>HNL 12:50 → KOA 13:39<br><span>KE053 · KE7744</span></div>
       <div class="flight"><b>오는 편 1/9</b>KOA 08:53 → HNL 09:47<br>HNL 11:40 → ICN 17:35<span style="font-size:11px">(+1)</span><br><span>KE7748 · KE054</span></div>
     </div>
+    <div class="offline" id="offline">📶 오프라인 저장 준비 중…</div>
   </div>
 </header>
 
@@ -196,6 +200,13 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
         <li>☐ <a href="https://www.nps.gov/havo/" target="_blank">화산 국립공원</a> 트레일 폐쇄 여부</li>
         <li>☐ 렌트카: 마우나케아 정상 도로는 대부분 계약상 금지</li>
       </ul></div>
+      <div class="fcard"><h3>📴 인터넷 없이 보기</h3><ul>
+        <li>와이파이에서 이 페이지를 <b>한 번 끝까지 열어두면</b> 자동 저장돼요. 맨 위에 <b>✅ 오프라인 저장 완료</b>가 뜨면 끝.</li>
+        <li>크롬 <b>⋮ → 홈 화면에 추가</b>하면 앱처럼 열려요. 비행기 모드에서도 열림.</li>
+        <li>지도는 <b>저장된 확대 수준까지만</b> 보여요. 더 확대하면 회색일 수 있어요.</li>
+        <li>실제 내비는 출발 전 <b>구글맵 → 프로필 → 오프라인 지도 → 빅아일랜드 영역 다운로드</b>. 화산·마우나케아·새들 로드는 신호가 약해요.</li>
+        <li>일정을 고치면 인터넷 될 때 다시 열면 최신으로 바뀌어요.</li>
+      </ul></div>
       <div class="fcard"><h3>🌤️ 1월 날씨</h3><ul>
         <li>코나 맑음 26~28°C · 일몰 약 18:10</li>
         <li>힐로 비 잦음 · 화산 지대 10~15°C</li>
@@ -216,7 +227,11 @@ const DAYS = [
  {id:"d1", date:"1/4", dow:"월", color:"#1f7a8c", title:"도착 · 거북이 해변 · KTA·타겟 장보기", short:"호노코하우 · KTA 포케 · 타겟 · 숙소 선셋",
   why:"공항에서 숙소까지 남쪽으로 내려가는 길에 해변 → 마트 → 숙소 순서라 되돌아가는 길이 없어요. 장보기는 코스트코 대신 소량 단위인 로컬 마트 KTA + 타겟. 저녁은 숙소 근처에서 끝내 운전 최소화.",
   stops:[
-   {t:"13:39", n:"코나 공항 (KOA) 도착", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"야외 공항이라 바로 하와이 공기. 렌트카 셔틀 타고 차 인수까지 30분쯤.", tip:"호놀룰루 환승 대기 3시간 동안 공항에서 점심 해결해 두면 오후가 편해요"},
+   {t:"09:40", n:"✈ 호놀룰루 도착 · 환승 점심", q:"Daniel K. Inouye International Airport", nomap:1, k:"food", d:"입국심사·세관 → 짐 다시 부치기 → T2에서 T1(주내선)으로 이동하면 11시쯤. 탑승 12:20 전까지 약 1시간 식사. 게이트 보고 고르기:
+· A13~A20 → On the Fly by MW Restaurant (호놀룰루 유명 레스토랑 MW의 공항점, 퓨전 요리·하와이 과일 디저트) / Lahaina Chicken
+· A1~A12 (마우카 콩코스) → Waialua Bar & Café (하와이식 아침·점심, 페이스트리) / Mauka Market", tip:"포케는 공항에서 패스 — 3시간 뒤 KTA에서 먹을 예정. 공항에선 가볍게"},
+   {mv:"KE7744 · 49분 비행"},
+   {t:"13:39", n:"코나 공항 (KOA) 도착", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"야외 공항이라 바로 하와이 공기. 렌트카 셔틀 타고 차 인수까지 30분쯤."},
    {mv:"10분 · 남쪽으로 (19번 도로)"},
    {t:"14:20", n:"칼로코-호노코하우 · 호노코하우 해변", q:"Honokohau Beach Kaloko-Honokohau National Historical Park", lat:19.6715,lng:-156.0250, k:"beach", d:"무료 국립역사공원. 호노코하우 항구 쪽 주차장에서 5분 걸으면 해변. 남쪽으로 걸어가면 옛 양어장(아이오피오 피시트랩) 주변 바위에 거북이가 자주 올라와 쉬어요. 물에 발 담그며 1시간.", tip:"샌들 OK · 거북이 3m 이상 · 그늘 거의 없으니 모자"},
    {mv:"10분 · 코나 시내"},
@@ -322,16 +337,21 @@ const DAYS = [
  {id:"d6", date:"1/9", dow:"토", color:"#7a8b97", title:"출국", short:"05:30 기상 · 08:53 출발",
   why:"코나 → 호놀룰루(T1) 도착 후 국제선(T2)으로 이동, 환승 1시간 53분. 위키위키 셔틀 또는 도보 10분.",
   stops:[
-   {t:"06:00", n:"숙소 체크아웃", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"주유는 전날 해두기."},
+   {t:"06:00", n:"숙소 체크아웃", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"주유는 전날 해두기. 코나 공항엔 먹을 곳이 거의 없으니 냉장고에 남은 과일·빵으로 차에서 간단히 아침."},
    {mv:"35분"},
-   {t:"06:45", n:"렌트카 반납 · 코나 공항", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"08:53 KE7748 → HNL 09:47 → 11:40 KE054 → 인천 1/10 17:35.", tip:"짐은 인천까지 연결되는지 체크인 때 확인"}
+   {t:"06:45", n:"렌트카 반납 · 코나 공항", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"08:53 KE7748 → HNL 09:47 → 11:40 KE054 → 인천 1/10 17:35.", tip:"짐은 인천까지 연결되는지 체크인 때 확인"},
+   {mv:"KE7748 · 54분 비행"},
+   {t:"09:47", n:"✈ 호놀룰루 T1 도착 → T2 이동", q:"Daniel K. Inouye International Airport Terminal 2", nomap:1, k:"event", d:"환승 1시간 53분. T1에서 T2(국제선)로 이동 + 보안검색 30~40분 → 10:30쯤 T2. 탑승 11:00쯤 시작이라 남는 시간 약 30분.", tip:"코나 출발이 지연되면 라운지는 건너뛰고 바로 게이트로"},
+   {t:"10:30", n:"☕ IASS Hawaii Lounge (더라운지)", q:"IASS Hawaii Lounge Honolulu", nomap:1, k:"food", d:"T2 1층, 정원 쪽 (스타벅스 근처 엘리베이터로 1층). 대한항공 라운지 바로 옆. 커피·주스 같은 음료와 아주 간단한 스낵 정도라 식사보다는 앉아서 쉬고 충전하는 곳. 인천행 기내식이 이륙 후 곧 나오니 음료로 충분해요.", tip:"더라운지 앱에서 당일 입장 가능 여부 확인 (운영 약 07:30~18:00로 알려짐) · 붐비거나 닫혀 있으면 → 중앙 콩코스 Pineapple Room by Alan Wong’s (하와이 요리) / The Little Fish Poke (마지막 포케) / D게이트 Aloha Plate. 남는 시간에 중앙 콩코스 Mana Up(100% 하와이산 제품)에서 마지막 기념품"},
+   {mv:"KE054 · 약 10시간 55분"},
+   {t:"17:35", n:"인천 도착 (1/10 일)", q:"Incheon International Airport Terminal 2", nomap:1, k:"event", d:"수고했어요 🌺"}
   ]}
 ];
 
 const KIND = {food:["food","맛집"],sight:["sight","관광"],event:["event","일정"],beach:["beach","해변"],home:["event","숙소"]};
 const gq = q => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 function dirUrl(stops){
-  const p = stops.filter(s=>!s.mv);
+  const p = stops.filter(s=>!s.mv&&!s.nomap);
   const pts = []; p.forEach(s=>{const k=s.lat+","+s.lng; if(pts[pts.length-1]!==k) pts.push(k);});
   const o=pts[0], d=pts[pts.length-1], w=pts.slice(1,-1).slice(0,8);
   return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+o+"&destination="+d+(w.length?"&waypoints="+encodeURIComponent(w.join("|")):"");
@@ -348,10 +368,11 @@ document.getElementById("days").innerHTML = DAYS.map(d=>{
   let n=0;
   const items = d.stops.map(s=>{
     if(s.mv) return `<li class="st move"><span class="num move">↓</span><div class="box"><p>🚗 ${esc(s.mv)}</p></div></li>`;
-    n++; const [cls,label]=KIND[s.k];
-    return `<li class="st"><span class="num" style="background:${s.k==="home"?"#0f2a3d":d.color}">${s.k==="home"?"⌂":n}</span><div class="box">
+    if(!s.nomap) n++; const [cls,label]=KIND[s.k];
+    return `<li class="st"><span class="num" style="background:${s.nomap?"#7a8b97":s.k==="home"?"#0f2a3d":d.color}">${s.nomap?"✈":s.k==="home"?"⌂":n}</span><div class="box">
       <div class="time">${s.t}</div><h3>${esc(s.n)} <span class="tag ${cls}">${label}</span></h3>
-      <p>${esc(s.d)}</p>${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
+      <p>${esc(s.d).replace(/
+/g,"<br>")}</p>${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
       <a class="go" href="${gq(s.q)}" target="_blank" rel="noopener">📍 구글맵에서 열기</a></div></li>`;
   }).join("");
   const km = (window.ROUTES&&ROUTES[d.id])?ROUTES[d.id].km:null;
@@ -365,7 +386,7 @@ document.getElementById("days").innerHTML = DAYS.map(d=>{
 }).join("");
 
 // maps
-const tiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19});
+const tiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19,crossOrigin:true});
 function pin(label,color,home){return L.divIcon({className:"",html:`<div class="pin${home?" home":""}" style="background:${color}">${label}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
 const opts = {scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,zoomControl:true};
 // 지도는 기본 잠금 → 페이지 스크롤 방해 X. 버튼으로 잠금 해제
@@ -392,7 +413,7 @@ DAYS.forEach(d=>{
   const r=ROUTES[d.id]; const b=[];
   if(r){L.polyline(r.c,{color:"#fff",weight:7,opacity:.9}).addTo(m);L.polyline(r.c,{color:d.color,weight:4}).addTo(m);b.push(...r.c);}
   let n=0;
-  d.stops.forEach(s=>{ if(s.mv) return; n++; b.push([s.lat,s.lng]);
+  d.stops.forEach(s=>{ if(s.mv||s.nomap) return; n++; b.push([s.lat,s.lng]);
     if(s.k==="home") L.marker([s.lat,s.lng],{icon:pin("⌂","#0f2a3d",true),zIndexOffset:-100}).addTo(m).bindPopup(esc(s.n));
     else L.marker([s.lat,s.lng],{icon:pin(n,d.color)}).addTo(m).bindPopup(`<b>${n}. ${esc(s.n)}</b><br>${s.t}`);
   });
@@ -408,6 +429,23 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting||e.ta
   const on=tabs.querySelector(".on"); if(on) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth-on.offsetWidth)/2;
 })},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("main section").forEach(s=>io.observe(s));
+
+// 오프라인 저장 (service worker)
+const badge=document.getElementById("offline");
+function sendUrls(){
+  const sw=navigator.serviceWorker.controller; if(!sw) return;
+  const urls=[...document.querySelectorAll("img.leaflet-tile")].map(i=>i.src).filter(Boolean);
+  performance.getEntriesByType("resource").forEach(e=>{ if(/cdn.jsdelivr.net|unpkg.com/.test(e.name)) urls.push(e.name); });
+  sw.postMessage({urls:[...new Set(urls)]});
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{badge.textContent="⚠️ 이 브라우저는 오프라인 저장 미지원";});
+  navigator.serviceWorker.addEventListener("message",e=>{ if(e.data&&e.data.cached) badge.textContent="✅ 오프라인 저장 완료 · 인터넷 없이도 열려요"; });
+  const go=()=>setTimeout(sendUrls,2500);
+  if(navigator.serviceWorker.controller) window.addEventListener("load",go); 
+  navigator.serviceWorker.addEventListener("controllerchange",go);
+  if(!navigator.onLine) badge.textContent="📴 오프라인 · 저장된 일정 보는 중";
+} else badge.textContent="⚠️ 이 브라우저는 오프라인 저장 미지원";
 </script>
 </body>
 </html>

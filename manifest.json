@@ -1,0 +1,12 @@
+{
+  "name": "빅아일랜드 2027.1 여행 일정",
+  "short_name": "빅아일랜드",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#0f2a3d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
