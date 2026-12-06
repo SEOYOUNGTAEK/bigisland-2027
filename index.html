@@ -227,9 +227,7 @@ const DAYS = [
  {id:"d1", date:"1/4", dow:"월", color:"#1f7a8c", title:"도착 · 거북이 해변 · KTA·타겟 장보기", short:"호노코하우 · KTA 포케 · 타겟 · 숙소 선셋",
   why:"공항에서 숙소까지 남쪽으로 내려가는 길에 해변 → 마트 → 숙소 순서라 되돌아가는 길이 없어요. 장보기는 코스트코 대신 소량 단위인 로컬 마트 KTA + 타겟. 저녁은 숙소 근처에서 끝내 운전 최소화.",
   stops:[
-   {t:"09:40", n:"✈ 호놀룰루 도착 · 환승 점심", q:"Daniel K. Inouye International Airport", nomap:1, k:"food", d:"입국심사·세관 → 짐 다시 부치기 → T2에서 T1(주내선)으로 이동하면 11시쯤. 탑승 12:20 전까지 약 1시간 식사. 게이트 보고 고르기:
-· A13~A20 → On the Fly by MW Restaurant (호놀룰루 유명 레스토랑 MW의 공항점, 퓨전 요리·하와이 과일 디저트) / Lahaina Chicken
-· A1~A12 (마우카 콩코스) → Waialua Bar & Café (하와이식 아침·점심, 페이스트리) / Mauka Market", tip:"포케는 공항에서 패스 — 3시간 뒤 KTA에서 먹을 예정. 공항에선 가볍게"},
+   {t:"09:40", n:"✈ 호놀룰루 도착 · 환승 점심", q:"Daniel K. Inouye International Airport", nomap:1, k:"food", d:"입국심사·세관 → 짐 다시 부치기 → T2에서 T1(주내선)으로 이동하면 11시쯤. 탑승 12:20 전까지 약 1시간 식사. 게이트 보고 고르기:\n· A13~A20 → On the Fly by MW Restaurant (호놀룰루 유명 레스토랑 MW의 공항점, 퓨전 요리·하와이 과일 디저트) / Lahaina Chicken\n· A1~A12 (마우카 콩코스) → Waialua Bar & Café (하와이식 아침·점심, 페이스트리) / Mauka Market", tip:"포케는 공항에서 패스 — 3시간 뒤 KTA에서 먹을 예정. 공항에선 가볍게"},
    {mv:"KE7744 · 49분 비행"},
    {t:"13:39", n:"코나 공항 (KOA) 도착", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"야외 공항이라 바로 하와이 공기. 렌트카 셔틀 타고 차 인수까지 30분쯤."},
    {mv:"10분 · 남쪽으로 (19번 도로)"},
@@ -371,8 +369,7 @@ document.getElementById("days").innerHTML = DAYS.map(d=>{
     if(!s.nomap) n++; const [cls,label]=KIND[s.k];
     return `<li class="st"><span class="num" style="background:${s.nomap?"#7a8b97":s.k==="home"?"#0f2a3d":d.color}">${s.nomap?"✈":s.k==="home"?"⌂":n}</span><div class="box">
       <div class="time">${s.t}</div><h3>${esc(s.n)} <span class="tag ${cls}">${label}</span></h3>
-      <p>${esc(s.d).replace(/
-/g,"<br>")}</p>${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
+      <p>${esc(s.d).replace(/\n/g,"<br>")}</p>${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
       <a class="go" href="${gq(s.q)}" target="_blank" rel="noopener">📍 구글맵에서 열기</a></div></li>`;
   }).join("");
   const km = (window.ROUTES&&ROUTES[d.id])?ROUTES[d.id].km:null;
