@@ -96,6 +96,7 @@ h2{font-size:21px;margin:0 0 4px;font-weight:800}
 .box .chk{margin-top:6px;font-size:13px;color:#2f3b78;background:#eef1fb;border-radius:8px;padding:6px 8px}
 .box .kid{margin-top:6px;font-size:13px;color:#2f6a3d;background:#e9f5ec;border-radius:8px;padding:6px 8px}
 .box .go{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;text-decoration:none}
+.tl{margin-top:10px}.st{padding-bottom:10px}
 .st.move .box{background:transparent;border:0;padding:6px 0}
 .st.move p{font-size:13px;color:var(--mute)}
 
@@ -119,6 +120,32 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
 .mapwrap:not(.locked) .maptoggle{background:var(--lava)}
 .pin{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px #0005}
 .pin.home{background:#0f2a3d!important;font-size:13px}
+
+/* 접기·펼치기 */
+details>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+.fold{border-radius:12px;margin:8px 0;font-size:14px}
+.fold>summary{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
+.fold>summary:after{content:"펼치기 ▾";margin-left:auto;font-size:12px;font-weight:600;opacity:.6;white-space:nowrap}
+.fold[open]>summary:after{content:"접기 ▴"}
+.fold .in{padding:0 12px 11px}
+.fold.planb{padding:0}.fold.why{padding:0}.fold.safety{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.box{position:relative}
+.box>details>summary{padding-right:34px}
+.box .short{margin:0;font-size:14px;color:var(--ink2)}
+.box .hint{font-size:12px;color:var(--mute);margin-top:4px;font-weight:600}
+.box details[open] .hint{display:none}
+.box .more{margin-top:6px}
+.box .more p{margin:0 0 4px}
+.pinbtn{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;text-decoration:none;background:#f1ede4;font-size:15px}
+.fcard>summary h3{display:flex;align-items:center;margin:0}
+.fcard>summary h3:after{content:"▾";margin-left:auto;font-size:13px;opacity:.5}
+.fcard[open]>summary h3:after{content:"▴"}
+.fcard>summary .pick{display:block;font-size:13px;color:var(--ink2);margin-top:3px;font-weight:500}
+.fcard[open]>summary .pick{display:none}
+.fcard[open]>summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -145,17 +172,12 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
     <div id="ovmap" class="map big"></div>
     <div class="ov" id="ov"></div>
 
-    <div class="why" style="margin-top:14px">
-      <b>이렇게 짠 이유</b><br>
-      · <b>마우나케아 정상 별 투어는 뺐어요.</b> 13세 미만은 방문자 안내소(VIS, 약 9,200ft) 위로 올라가지 말라는 안전 안내가 있어서, 대신 <b>1/5 저녁에 가족이 VIS까지만</b> 가서 별을 봐요.<br>
+    <details class="fold why" style="margin-top:14px"><summary>💡 이렇게 짠 이유</summary><div class="in">· <b>마우나케아 정상 별 투어는 뺐어요.</b> 13세 미만은 방문자 안내소(VIS, 약 9,200ft) 위로 올라가지 말라는 안전 안내가 있어서, 대신 <b>1/5 저녁에 가족이 VIS까지만</b> 가서 별을 봐요.<br>
       · <b>1/7 화산은 당일 왕복.</b> 푸우호누아·그린웰은 1/5로 옮겨서 공원에 오전에 도착해요. 15:45쯤 떠나서 돌아오는 길 대부분을 해 있을 때 달려요. 용암 글로우는 밤 운전이 필요해서 넣지 않았어요.<br>
       · <b>1/8은 새들 로드로 힐로 → 아카카 → 하마쿠아 해안 → 코나</b>로 한 바퀴 돌아요. 16시 40분쯤 코나에 도착해서 마지막 저녁과 짐 싸기 시간을 확보해요.<br>
       · 1/5·1/7·1/8은 운전이 5시간 넘는 날이에요 (1/7은 7:15, 1/8은 7:30 출발). 차에서 아이가 쉴 수 있게 간식·태블릿·멀미약을 준비하세요.<br>
-      · 날마다 <b>🅱 플랜 B</b>(늦어지거나 피곤하면 빼는 순서)를 넣었어요. 일정 칸의 <span class="tag b">B①</span> 표시가 먼저 뺄 곳이에요.
-    </div>
-    <div class="why" style="background:#f4f6f8;border-color:#dde3e8;color:#3d5566">
-      ⓘ 운영시간, 요금, 예약 방식, 투어·시설 운영은 <b>2027년에 바뀔 수 있어요.</b> <span class="tag" style="background:#eef1fb;color:#2f3b78">🔎 출발 전 확인</span> 표시가 있는 건 확정 정보가 아니니 다시 확인하세요.
-    </div>
+      · 날마다 <b>🅱 플랜 B</b>(늦어지거나 피곤하면 빼는 순서)를 넣었어요. 일정 칸의 <span class="tag b">B①</span> 표시가 먼저 뺄 곳이에요.</div></details>
+    <p class="sub" style="margin-top:8px">🔎 표시 = 출발 전 확인 (2027년 운영·요금 변동 가능) · 일정 칸을 누르면 자세한 내용이 열려요</p>
   </section>
 
   <div id="days"></div>
@@ -446,6 +468,13 @@ const tabs = document.getElementById("tabs");
 tabs.innerHTML = '<a class="tab on" href="#overview">전체</a>' + DAYS.map(d=>`<a class="tab" href="#${d.id}">${d.date}(${d.dow})</a>`).join("") + '<a class="tab" href="#food">맛집</a><a class="tab" href="#tips">준비·체크</a>';
 document.getElementById("ov").innerHTML = DAYS.map(d=>`<a class="ovrow" href="#${d.id}"><span class="ovdot" style="background:${d.color}"></span><span class="d">${d.date}(${d.dow})</span><span class="t"><b>${esc(d.title)}</b><small>🛏 ${esc(d.sleep)} · 🚗 ${esc(d.drive)}</small></span></a>`).join("");
 
+function split(d){ // 첫 문장만 보이고 나머지는 접기
+  const lines=String(d||"").split("\n"); let first=lines[0], rest=lines.slice(1);
+  const m=first.match(/^(.{8,}?[^\d]\.)\s+(.+)$/);
+  if(m){ first=m[1]; rest.unshift(m[2]); }
+  if(first.length>70){ const cut=first.lastIndexOf(" ",62); const k=cut>30?cut:62; rest.unshift("…"+first.slice(k).trim()); first=first.slice(0,k)+" …"; }
+  return [first,rest];
+}
 document.getElementById("days").innerHTML = DAYS.map((d,di)=>{
   let n=0;
   const items = d.stops.map(s=>{
@@ -454,29 +483,42 @@ document.getElementById("days").innerHTML = DAYS.map((d,di)=>{
     const [cls,label]=KIND[s.k];
     const badge = s.nomap?"✈":(s.k==="home"?"⌂":n);
     const bg = s.nomap?"#7a8b97":(s.k==="home"?"#0f2a3d":d.color);
-    return `<li class="st${s.opt?" opt":""}"><span class="num" style="background:${bg}">${badge}</span><div class="box">
-      <div class="time">${s.t}</div>
+    const [head,rest]=split(s.d);
+    const hasMore = rest.length||s.kid||s.tip||s.chk;
+    const icons=[rest.length?"📝":"",s.kid?"🧒":"",s.tip?"💡":"",s.chk?"🔎":""].filter(Boolean).join(" ");
+    const top=`<div class="time">${s.t}</div>
       <h3>${esc(s.n)} <span class="tag ${cls}">${label}</span>${s.opt?'<span class="tag opt">선택</span>':""}${s.b?`<span class="tag b">B${CIRC[s.b]}</span>`:""}</h3>
-      <p>${nl(s.d)}</p>
+      <p class="short">${esc(head)}</p>`;
+    const more=`<div class="more">${rest.map(r=>`<p>${esc(r)}</p>`).join("")}
       ${s.kid?`<div class="kid">🧒 ${esc(s.kid)}</div>`:""}
       ${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
-      ${s.chk?`<div class="chk">🔎 출발 전 확인: ${esc(s.chk)}</div>`:""}
-      <a class="go" href="${gq(s.q)}" target="_blank" rel="noopener">📍 구글맵에서 열기</a></div></li>`;
+      ${s.chk?`<div class="chk">🔎 출발 전 확인: ${esc(s.chk)}</div>`:""}</div>`;
+    return `<li class="st${s.opt?" opt":""}"><span class="num" style="background:${bg}">${badge}</span><div class="box">
+      ${hasMore?`<details><summary>${top}<div class="hint">${icons} 자세히 ▾</div></summary>${more}</details>`:top}
+      ${s.nomap?"":`<a class="pinbtn" href="${gq(s.q)}" target="_blank" rel="noopener" aria-label="구글맵">📍</a>`}</div></li>`;
   }).join("");
   const links = dirLinks(d.stops);
   const btns = links.map((u,i)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">🧭 ${links.length>1?`길찾기 ${i+1}/${links.length}`:"이날 경로 구글맵 길찾기"}</a>`).join("");
   return `<section id="${d.id}">
-    <div class="dayhead"><div><span class="badge" style="background:${d.color}">DAY ${di+1} · ${d.date}(${d.dow})</span><h2>${esc(d.title)}</h2>
-      <span class="sleep">🛏 ${esc(d.sleep)}</span></div>
-      <div class="daystat">🚗 ${esc(d.drive)}</div></div>
-    <div class="why">${esc(d.why)}</div>
-    ${d.safety?`<div class="safety">${esc(d.safety)}</div>`:""}
-    <div class="planb"><b class="h">🅱 플랜 B · 늦어지거나 피곤하면 이 순서로 빼기</b><ol>${d.planB.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
-      <div class="keep">✔ 꼭 지킬 것: ${esc(d.keep)}</div>${d.extra?`<div class="keep">➕ ${esc(d.extra)}</div>`:""}</div>
-    <div id="map-${d.id}" class="map"></div>
+    <div class="dayhead"><span class="badge" style="background:${d.color}">DAY ${di+1} · ${d.date}(${d.dow})</span><h2>${esc(d.title)}</h2>
+      <div class="chips"><span class="chip">🛏 ${esc(d.sleep)}</span><span class="chip">🚗 ${esc(d.drive)}</span></div></div>
+    ${d.safety?`<details class="fold safety"><summary>⚠️ 아이 안전 수칙 (꼭 읽기)</summary><div class="in">${esc(d.safety)}</div></details>`:""}
+    <div id="map-${d.id}" class="map" style="margin-top:10px"></div>
     <div class="btns">${btns}</div>
-    <ol class="tl">${items}</ol></section>`;
+    <ol class="tl">${items}</ol>
+    <details class="fold planb"><summary>🅱 플랜 B · 늦거나 피곤하면 빼는 순서</summary><div class="in"><ol>${d.planB.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+      <div class="keep">✔ 꼭 지킬 것: ${esc(d.keep)}</div>${d.extra?`<div class="keep">➕ ${esc(d.extra)}</div>`:""}</div></details>
+    <details class="fold why"><summary>💡 이날 이렇게 짠 이유</summary><div class="in">${esc(d.why)}</div></details></section>`;
 }).join("");
+
+// 맛집·준비 카드 접기 (맛집은 ★ 이름만 미리보기)
+document.querySelectorAll(".fcard").forEach(c=>{
+  const h=c.querySelector("h3"); const picks=[...c.querySelectorAll("li")].filter(li=>li.textContent.trim().startsWith("★")).map(li=>li.querySelector("b")&&li.querySelector("b").textContent).filter(Boolean);
+  const det=document.createElement("details"); det.className="fcard";
+  const sum=document.createElement("summary"); sum.appendChild(h);
+  if(picks.length){const p=document.createElement("span");p.className="pick";p.textContent="★ "+picks.join(" · ");sum.appendChild(p);}
+  det.appendChild(sum); while(c.firstChild) det.appendChild(c.firstChild); c.replaceWith(det);
+});
 
 // maps
 const tiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19,crossOrigin:true});
