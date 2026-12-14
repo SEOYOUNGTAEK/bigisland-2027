@@ -115,9 +115,6 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:30px 16px 50px
 .leaflet-container{font-family:inherit}
 .mapwrap{position:relative}
 .mapwrap.big{margin-bottom:12px}
-.mapwrap.locked .leaflet-container,.mapwrap.locked .leaflet-container *{touch-action:pan-y!important}
-.maptoggle{position:absolute;right:10px;bottom:28px;z-index:500;border:0;border-radius:999px;padding:7px 12px;font:700 12px Pretendard,system-ui,sans-serif;background:#0f2a3dE6;color:#fff;box-shadow:0 2px 6px #0004}
-.mapwrap:not(.locked) .maptoggle{background:var(--lava)}
 .pin{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px #0005}
 .pin.home{background:#0f2a3d!important;font-size:13px}
 
@@ -572,19 +569,13 @@ document.querySelectorAll(".fcard").forEach(c=>{
 // maps
 const tiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19,crossOrigin:true});
 function pin(label,color,home){return L.divIcon({className:"",html:`<div class="pin${home?" home":""}" style="background:${color}">${label}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
-const opts = {scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,zoomControl:true};
+const opts = {scrollWheelZoom:false,dragging:true,touchZoom:true,doubleClickZoom:true,boxZoom:false,keyboard:false,tap:false,zoomControl:true};
 function lockable(m){
   const el=m.getContainer(), wrap=document.createElement("div");
-  wrap.className="mapwrap locked"+(el.classList.contains("big")?" big":"");
+  wrap.className="mapwrap"+(el.classList.contains("big")?" big":"");
   el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
-  const b=document.createElement("button"); b.className="maptoggle"; b.textContent="✋ 지도 움직이기"; wrap.appendChild(b);
-  const H=["dragging","touchZoom","doubleClickZoom"];
-  b.onclick=()=>{const lock=!wrap.classList.contains("locked");
-    wrap.classList.toggle("locked",lock); H.forEach(h=>m[h][lock?"disable":"enable"]());
-    b.textContent=lock?"✋ 지도 움직이기":"🔒 지도 고정"; };
   return m;
 }
-
 const ov = lockable(L.map("ovmap",opts)); tiles().addTo(ov);
 const all=[];
 DAYS.forEach(d=>{ const r=ROUTES[d.id]; if(r){ L.polyline(r.c,{color:d.color,weight:4,opacity:.85}).addTo(ov).bindPopup(`${d.date} ${d.title}`); all.push(...r.c);} });
