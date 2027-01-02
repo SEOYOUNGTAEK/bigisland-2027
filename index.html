@@ -152,6 +152,31 @@ details>summary::-webkit-details-marker{display:none}
 .fcard>summary .pick{display:block;font-size:13px;color:var(--ink2);margin-top:3px;font-weight:500}
 .fcard[open]>summary .pick{display:none}
 .fcard[open]>summary{margin-bottom:6px}
+
+/* 팀별 환승 안내 */
+.team{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.55;border-left:4px solid}
+.team b{display:block}.team ul{margin:3px 0 0;padding-left:17px}.team li{margin:2px 0}
+.team.all{background:#fff8e6;border-color:#e8a530}.team.a{background:#e0f1f0;border-color:#1f7a8c}.team.b{background:#fbe9ef;border-color:#c2456b}
+.fig{margin:10px 0;text-align:center}.fig svg{width:100%;max-width:380px;height:auto;font-family:inherit}.fig figcaption{font-size:11px;color:var(--mute)}
+
+/* 컴퓨터: 왼쪽 지도 · 오른쪽 가이드 */
+#side{display:none}
+.pin.act{width:40px;height:40px;font-size:17px;border-width:4px;margin:-7px 0 0 -7px;box-shadow:0 0 0 6px #e2562b66,0 2px 8px #0007}
+@media (min-width:1024px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,600px)}
+  .hero .wrap,.tabs .wrap{max-width:none;padding-left:28px;padding-right:28px}
+  .hero{padding:22px 0 18px}.hero h1{font-size:25px}.hero h1 br{display:none}.flights{max-width:640px;margin-top:12px}
+  main.wrap{max-width:none;margin:0;padding:0 26px;width:100%}
+  main .map,main .mapwrap{display:none}
+  #side{display:block;position:sticky;top:55px;height:calc(100vh - 55px)}
+  #sidemap{height:100%;background:#dfe9ec;z-index:0}
+  #sidecap{position:absolute;left:14px;bottom:24px;z-index:500;max-width:calc(100% - 28px);background:#fffffff2;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 2px 12px #0003;font-size:14px}
+  #sidecap small{display:block;color:var(--mute);font-weight:700}
+  #sidecap b{display:block;font-size:16px}
+  #sidecap button{margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}
+  .st.cur .box{border-color:var(--lava);box-shadow:0 0 0 2px #e2562b33}
+  .st.move.cur .box{box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -159,7 +184,7 @@ details>summary::-webkit-details-marker{display:none}
 <header class="hero">
   <div class="wrap">
     <div class="kicker">HAWAI‘I · BIG ISLAND · 2027</div>
-    <h1>빅아일랜드 5박 6일<br>1/4(월) – 1/9(토)</h1>
+    <h1>빅아일랜드 5박 6일 <br>1/4(월) – 1/9(토)</h1>
     <p>부부 + 9살 아들 · 렌터카 1대<br>숙소: 코나 아웃리거 5박 (매일 코나로 복귀)</p>
     <div class="flights">
       <div class="flight"><b>가는 편 1/4(월)</b>ICN 20:50 → HNL 09:40<br>HNL 12:50 → KOA 13:39<br><span>KE053 · KE7744</span></div>
@@ -171,6 +196,8 @@ details>summary::-webkit-details-marker{display:none}
 
 <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
 
+<div class="layout">
+<aside id="side" aria-label="지도"><div id="sidemap"></div><div id="sidecap"></div></aside>
 <main class="wrap">
   <section id="overview">
     <h2>한눈에 보기</h2>
@@ -266,6 +293,7 @@ details>summary::-webkit-details-marker{display:none}
     <div class="grid">
       <div class="fcard"><h3>📌 미리 예약·확인</h3><ul class="check">
         <li><span class="when">지금</span>☐ <b>국제운전면허증</b> + 한국 면허증 + 여권. 한글 면허증은 국제면허증을 요구하는 렌터카 회사가 있고, 미국에서는 발급이 안 돼요 (인천공항 발급 센터는 운영 시간 확인)</li>
+        <li><span class="when">지금</span>☐ <b>비행기 표가 두 팀</b>: 부치는 짐은 아빠·아이 이름으로, 엄마는 기내용만. 엄마 앱에 하와이안항공·대한항공 예약을 둘 다 넣어 두기</li>
         <li><span class="when">지금</span>☐ <b>부스터 시트</b>: 아이 키가 약 145cm가 안 되면 챙기거나 렌터카에 예약</li>
         <li><span class="when">지금</span>☐ 아웃리거 5박 3인 투숙 조건 확인</li>
         <li><span class="when">지금</span>☐ 렌터카 약관: 마우나케아 진입로(VIS까지 포장도로) 운행 허용 여부</li>
@@ -329,6 +357,7 @@ details>summary::-webkit-details-marker{display:none}
     </div>
   </section>
 </main>
+</div>
 
 <footer>지도 경로는 대략적인 운전 경로예요. 실제 길 안내는 각 날짜의 구글맵 버튼을 쓰세요.<br>운영·요금·날씨 정보는 바뀔 수 있으니 출발 전과 당일에 다시 확인하세요.</footer>
 
@@ -349,8 +378,8 @@ const DAYS = [
   planB:["해변 피크닉 → 생략하고 포케는 숙소에서 (1/7 푸날루우에서도 거북이 기회 있음)","Rock N Crab 포장 → 생략하고 KTA 도시락, 또는 숙소 근처 Kenichi Pacific에서 저녁","입국 심사 줄이 길면 → 점심은 생략하고 짐부터 맡기기. 11:30에도 줄에 서 있으면 직원에게 코나행 12:50 탑승권을 보여 주기. 비행기를 놓쳤으면 T1 하와이안항공 카운터에서 다음 코나행으로 바꿔 달라고 하기"],
   keep:"체크인, KTA 장보기(물·선크림·아침거리)는 꼭",
   stops:[
-   {t:"09:40", n:"✈ 호놀룰루 도착 · 짐 찾고 다시 맡기기 (T2 → T1)", q:"Daniel K. Inouye International Airport", nomap:1, k:"event", b:3, d:"짐이 코나까지 연결돼 있어도 여기서 꼭 찾아야 해요. 미국에 처음 들어오는 공항이라서예요.\n① 입국 심사 → ② 짐 찾기 → ③ 세관 통과\n④ 짐 태그 보기: KOA면 환승 전용 창구에, HNL만 있으면 짐을 끌고 T1 하와이안항공 카운터로\n⑤ 환승 짐 창구 (Transit Bag Drop): 짐 찾고 나오면 보이는 쪽 오른쪽 끝의 2번 문. 닫힌 것 같아도 가까이 가면 자동으로 열려요. 문을 나가면 바로 창구가 있고 카트째 받아 줘요\n⑥ T1으로 걷기: 창구를 지나 밖으로 나가서 왼쪽으로 약 5분. 멀리 보이는 건물까지 가요 (공항 안내로는 터미널 사이 10~15분)\n⑦ 에스컬레이터를 지나 왼쪽 엘리베이터 → 2층\n⑧ 길 끝의 'All Gates' 쪽으로. 인천에서 코나행 탑승권을 받았으면 키오스크는 지나쳐요\n⑨ 보안 검색 → 전광판에서 코나(Kona) 12:50 게이트 확인", tip:"⏰ 짐은 12:00까지 맡기기 (출발 50분 전 마감) · 걷기 힘들면 1층 도로변에서 무료 셔틀, 약 20분 간격 · 인천 면세점에서 산 100ml 넘는 액체는 ⑤에서 짐을 맡기기 전에 캐리어에 넣기 · KE7744는 하와이안항공이 운항해서 전광판에 HA 편명으로 나올 수 있어요", kid:"입국 심사 전에 화장실 먼저 · 세 명 여권은 한 사람이 들고 같이 심사받기", chk:"인천에서 짐 부칠 때 직원에게 '코나(KOA)까지 태그 부탁해요, 코나행 탑승권도 주세요' · 환승 창구는 직원 사정으로 닫힐 수 있어요. 닫혔으면 T1 하와이안항공 카운터로"},
-   {t:"11:20", n:"✈ T1 환승 점심", m:"· 샌드위치나 치킨 정식 2개를 셋이 나눠 가볍게\n· 가격표는 못 찾았어요 (공항 플레이트 메뉴가 보통 $14~22)", c:"약 $50 (추정)", q:"Daniel K. Inouye International Airport", nomap:1, k:"food", d:"보안 검색을 먼저 통과하고 게이트 근처에서 먹어요. 탑승은 12:20쯤 시작이에요. 입국 심사가 길었으면 포장해서 비행기에서. 게이트 보고 고르기:\n· A13~A20 → Lahaina Chicken / On the Fly by MW (2027년 개점 예정이라 아직 안 열었을 수 있어요)\n· A1~A12 (마우카 콩코스) → Waialua Bar & Café / Mauka Market", tip:"공항에선 가볍게. 코나 도착 후 우메케스 포케로 늦은 점심"},
+   {t:"09:40", n:"✈ 호놀룰루 도착 · 짐 찾고 다시 맡기기 (T2 → T1)", w:[{"k":"all","h":"🧳 제일 쉬운 방법","l":["부치는 짐은 모두 아빠·아이 이름으로 맡기고, 엄마는 기내용 가방 하나만 들기","대한항공 미주 노선은 1인당 23kg 2개로 안내돼 있어서 둘이면 4개까지 (표에서 개수 확인)","이러면 엄마는 짐을 맡길 일도, 추가 요금도 없이 셋이 끝까지 같이 움직여요"]},{"k":"a","h":"👨‍👦 아빠 + 아이 · 인천→코나 한 번에 예약","l":["인천: 태그가 KOA인지 확인, 코나행 탑승권까지 받기","호놀룰루: 짐 찾기 → 세관 → 2번 문 밖 환승 짐 창구에 맡기기","탑승권이 있으니 T1에서는 바로 보안 검색"]},{"k":"b","h":"👩 엄마 · 인천→호놀룰루, 호놀룰루→코나 따로 예약","l":["출발 전날: 하와이안항공 앱에서 코나행 체크인하고 탑승권을 폰에 저장","인천: 코나행 예약도 보여 주고 KOA까지 연결되는지 물어보기. 안 되면 태그는 HNL","기내용만 있으면: 창구는 지나치고 셋이 같이 T1 보안 검색으로","부친 짐이 있으면: 짐을 끌고 T1 2층 하와이안항공 이웃섬 카운터로. 12:00까지 맡기기, 첫 가방 약 $30","표가 따로라서 인천발이 늦어 코나행을 놓치면 다음 편을 무료로 못 받을 수 있어요. 늦어지면 바로 하와이안항공에 연락하기"]}], fig:"arr", al:[21.3320,-157.9198], q:"Daniel K. Inouye International Airport", nomap:1, k:"event", b:3, d:"짐이 코나까지 연결돼 있어도 여기서 꼭 찾아야 해요. 미국에 처음 들어오는 공항이라서예요.\n① 입국 심사 → ② 짐 찾기 → ③ 세관 통과\n④ 짐 태그 보기: KOA면 ⑤ 환승 짐 창구에, HNL이면 맡기지 말고 T1 하와이안항공 카운터까지 가져가기\n⑤ 환승 짐 창구 (Transit Bag Drop): 짐 찾고 나오면 보이는 쪽 오른쪽 끝의 2번 문. 닫힌 것 같아도 가까이 가면 자동으로 열려요. 문을 나가면 바로 창구가 있고 카트째 받아 줘요\n⑥ T1으로 걷기: 창구를 지나 밖으로 나가서 왼쪽으로 약 5분. 멀리 보이는 건물까지 가요 (공항 안내로는 터미널 사이 10~15분)\n⑦ 에스컬레이터를 지나 왼쪽 엘리베이터 → 2층\n⑧ 길 끝의 'All Gates' 쪽으로. 인천에서 코나행 탑승권을 받았으면 키오스크는 지나쳐요\n⑨ 보안 검색 → 전광판에서 코나(Kona) 12:50 게이트 확인", tip:"⏰ 짐은 12:00까지 맡기기 (출발 50분 전 마감) · 걷기 힘들면 1층 도로변에서 무료 셔틀, 약 20분 간격 · 인천 면세점에서 산 100ml 넘는 액체는 ⑤에서 짐을 맡기기 전에 캐리어에 넣기 · KE7744는 하와이안항공이 운항해서 전광판에 HA 편명으로 나올 수 있어요", kid:"입국 심사 전에 화장실 먼저 · 세 명 여권은 한 사람이 들고 같이 심사받기", chk:"인천에서 짐 부칠 때 직원에게 '코나(KOA)까지 태그 부탁해요, 코나행 탑승권도 주세요' · 환승 창구는 직원 사정으로 닫힐 수 있어요. 닫혔으면 T1 하와이안항공 카운터로"},
+   {t:"11:20", n:"✈ T1 환승 점심", al:[21.3343,-157.9240], m:"· 샌드위치나 치킨 정식 2개를 셋이 나눠 가볍게\n· 가격표는 못 찾았어요 (공항 플레이트 메뉴가 보통 $14~22)", c:"약 $50 (추정)", q:"Daniel K. Inouye International Airport", nomap:1, k:"food", d:"보안 검색을 먼저 통과하고 게이트 근처에서 먹어요. 탑승은 12:20쯤 시작이에요. 입국 심사가 길었으면 포장해서 비행기에서. 게이트 보고 고르기:\n· A13~A20 → Lahaina Chicken / On the Fly by MW (2027년 개점 예정이라 아직 안 열었을 수 있어요)\n· A1~A12 (마우카 콩코스) → Waialua Bar & Café / Mauka Market", tip:"공항에선 가볍게. 코나 도착 후 우메케스 포케로 늦은 점심"},
    {mv:"KE7744 · 49분 비행"},
    {t:"13:39", n:"코나 공항 (KOA) 도착 · 렌터카", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"야외 공항이라 내리자마자 하와이 공기. 렌터카 셔틀 타고 차 인수까지 30분쯤.", kid:"⚠️ 하와이는 10살 미만이면 부스터 시트가 필요해요. 7살 이상이고 키가 약 145cm(4피트 9인치)를 넘으면 안 써도 된다는 안내가 많아요. 145cm가 안 되면 한국에서 챙겨가거나 렌터카에 예약"},
    {mv:"15분 · 코나 올드 인더스트리얼"},
@@ -504,15 +533,16 @@ const DAYS = [
   stops:[
    {t:"06:00", n:"숙소 체크아웃", q:"Outrigger Kona Resort and Spa", lat:19.5610,lng:-155.9629, k:"home", d:"코나 공항엔 먹을 곳이 거의 없으니 냉장고에 남은 과일·빵으로 차에서 간단히 아침."},
    {mv:"35분"},
-   {t:"06:45", n:"렌터카 반납 · 코나 공항", q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"08:53 KE7748 → HNL 09:47 → 11:40 KE054 → 인천 1/10(일) 17:35.", tip:"하와이안항공 카운터에서 체크인 · 짐은 8:03까지 맡기기 (출발 50분 전 마감) · '인천(ICN)까지 태그 부탁해요'라고 말하고 태그 확인 · 인천행 탑승권도 같이 받기"},
+   {t:"06:45", n:"렌터카 반납 · 코나 공항", w:[{"k":"all","h":"🧳 이번에도 짐은 아빠·아이 이름으로","l":["엄마는 기내용 하나만 들면 호놀룰루에서 셋이 같이 T2로 갈 수 있어요"]},{"k":"a","h":"👨‍👦 아빠 + 아이","l":["태그가 인천(ICN)인지 확인하고, 인천행 탑승권도 받기"]},{"k":"b","h":"👩 엄마 · 표 두 장","l":["1/8 낮 11:40부터 대한항공 앱에서 인천행 체크인 (출발 24시간~1시간 전). 탑승권을 폰에 저장","하와이안항공 앱에서 호놀룰루행도 체크인","부친 짐이 있으면 ICN까지 연결되는지 물어보기. 안 되면 태그는 HNL"]}], q:"Kona International Airport", lat:19.7388,lng:-156.0456, k:"event", d:"08:53 KE7748 → HNL 09:47 → 11:40 KE054 → 인천 1/10(일) 17:35.", tip:"하와이안항공 카운터에서 체크인 · 짐은 8:03까지 맡기기 (출발 50분 전 마감) · '인천(ICN)까지 태그 부탁해요'라고 말하고 태그 확인 · 인천행 탑승권도 같이 받기"},
    {mv:"KE7748 · 54분 비행"},
-   {t:"09:47", n:"✈ 호놀룰루 T1 도착 → T2 이동", q:"Daniel K. Inouye International Airport Terminal 2", nomap:1, k:"event", d:"짐 태그가 ICN이면 짐은 찾지 않고 몸만 T2로 가요.\n· 내려서 'Terminal 2 / 인천행 게이트' 표지판을 따라가기\n· 보안 구역 안에서 걷거나 셔틀로 이어진다고 안내돼 있어요. 밖으로 나가지 말고 안쪽 길부터 찾기\n· 태그가 HNL이면: T1에서 짐 찾기 → T2 대한항공 카운터에서 다시 맡기기 → 보안 검색. 이때는 라운지 생략\n· 10:30쯤 T2 도착, 탑승은 11:00쯤 시작", chk:"코나에서 인천행 탑승권을 못 받았으면 T2 대한항공 카운터나 게이트에서 받기"},
-   {t:"10:30", n:"☕ IASS Hawaii Lounge (더라운지)", m:"· 음료와 간단한 스낵. 아침은 사 둔 빵", c:"약 $20 (공항 간식, 추정)", q:"IASS Hawaii Lounge Honolulu", nomap:1, opt:1, b:1, k:"food", d:"T2 1층 정원 쪽, 대한항공 라운지 옆. 음료와 아주 간단한 스낵 정도예요. 인천행 기내식이 이륙 후 곧 나와서 음료로 충분해요.", tip:"붐비거나 닫혀 있으면 → T2 중앙 콩코스 Pineapple Room by Alan Wong’s / The Little Fish Poke · 남는 시간엔 Mana Up(하와이산 제품)", chk:"더라운지 앱에서 당일 입장 가능 여부·운영 시간 (아동 동반 정책 포함)"},
+   {t:"09:47", n:"✈ 호놀룰루 T1 도착 → T2 이동", w:[{"k":"a","h":"👨‍👦 아빠 + 아이 · 태그가 ICN","l":["짐은 찾지 않고 T2 인천행 게이트로"]},{"k":"b","h":"👩 엄마 · 기내용만 있고 인천행 탑승권이 폰에 있으면","l":["아빠·아이와 같이 안쪽 길로 T2 게이트까지"]},{"k":"b","h":"👩 엄마 · 부친 짐이 있거나 탑승권이 없으면","l":["T1에서 짐 찾기 → 밖으로 나가 T2 대한항공 카운터 → 보안 검색","카운터는 보통 출발 1시간 전에 닫아요. 10:40 전에 도착하도록 바로 움직이기","라운지는 생략하고 게이트에서 만나기"]}], fig:"ret", al:[21.3337,-157.9236], q:"Daniel K. Inouye International Airport Terminal 2", nomap:1, k:"event", d:"짐 태그가 ICN이면 짐은 찾지 않고 몸만 T2로 가요.\n· 내려서 'Terminal 2 / 인천행 게이트' 표지판을 따라가기\n· 보안 구역 안에서 걷거나 셔틀로 이어진다고 안내돼 있어요. 밖으로 나가지 말고 안쪽 길부터 찾기\n· 태그가 HNL이면: T1에서 짐 찾기 → T2 대한항공 카운터에서 다시 맡기기 → 보안 검색. 이때는 라운지 생략\n· 10:30쯤 T2 도착, 탑승은 11:00쯤 시작", chk:"코나에서 인천행 탑승권을 못 받았으면 T2 대한항공 카운터나 게이트에서 받기"},
+   {t:"10:30", n:"☕ IASS Hawaii Lounge (더라운지)", al:[21.3316,-157.9200], m:"· 음료와 간단한 스낵. 아침은 사 둔 빵", c:"약 $20 (공항 간식, 추정)", q:"IASS Hawaii Lounge Honolulu", nomap:1, opt:1, b:1, k:"food", d:"T2 1층 정원 쪽, 대한항공 라운지 옆. 음료와 아주 간단한 스낵 정도예요. 인천행 기내식이 이륙 후 곧 나와서 음료로 충분해요.", tip:"붐비거나 닫혀 있으면 → T2 중앙 콩코스 Pineapple Room by Alan Wong’s / The Little Fish Poke · 남는 시간엔 Mana Up(하와이산 제품)", chk:"더라운지 앱에서 당일 입장 가능 여부·운영 시간 (아동 동반 정책 포함)"},
    {mv:"KE054 · 약 10시간 55분"},
    {t:"17:35", n:"인천 도착 · 1/10(일)", q:"Incheon International Airport Terminal 2", nomap:1, k:"event", d:"수고했어요 🌺"}
   ]}
 ];
 
+const FIG = {arr:"<svg viewBox=\"0 0 320 806\" role=\"img\" aria-label=\"호놀룰루 공항 T2에서 T1까지 환승 길 그림\" font-size=\"12\" fill=\"#0f2a3d\"><defs><marker id=\"f1a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#1f7a8c\"/></marker><marker id=\"f1b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c2456b\"/></marker><marker id=\"f1k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#0f2a3d\"/></marker></defs>\n<rect x=\"4\" y=\"4\" width=\"312\" height=\"196\" rx=\"9\" fill=\"#eaf2f8\" stroke=\"#b9d0de\" /><text x=\"16\" y=\"25\" font-weight=\"700\" font-size=\"14\">터미널 2 (T2) · 국제선 도착</text>\n<rect x=\"14\" y=\"38\" width=\"84\" height=\"40\" rx=\"9\" fill=\"#fff\" stroke=\"#b9d0de\" /><circle cx=\"28\" cy=\"58\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"28\" y=\"62\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">1</text><text x=\"43\" y=\"62\" font-size=\"11.5\">입국 심사</text><path d=\"M100 58H112\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"3\" marker-end=\"url(#f1k)\" />\n<rect x=\"118\" y=\"38\" width=\"84\" height=\"40\" rx=\"9\" fill=\"#fff\" stroke=\"#b9d0de\" /><circle cx=\"132\" cy=\"58\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"132\" y=\"62\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">2</text><text x=\"147\" y=\"62\" font-size=\"11.5\">짐 찾기</text><path d=\"M204 58H216\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"3\" marker-end=\"url(#f1k)\" />\n<rect x=\"222\" y=\"38\" width=\"84\" height=\"40\" rx=\"9\" fill=\"#fff\" stroke=\"#b9d0de\" /><circle cx=\"236\" cy=\"58\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"236\" y=\"62\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">3</text><text x=\"251\" y=\"62\" font-size=\"11.5\">세관</text>\n<text x=\"16\" y=\"104\" >나오면 보이는 쪽, 오른쪽 끝으로</text>\n<rect x=\"18\" y=\"118\" width=\"186\" height=\"66\" fill=\"#d5dee4\"/><text x=\"111\" y=\"155\" text-anchor=\"middle\" fill=\"#5d707d\">벽 · 다른 출구</text>\n<rect x=\"214\" y=\"112\" width=\"88\" height=\"72\" rx=\"4\" fill=\"#ffe9a8\" stroke=\"#e8a530\" stroke-width=\"3\"/><path d=\"M258 130V184\" stroke=\"#e8a530\" stroke-width=\"2\"/><text x=\"258\" y=\"127\" text-anchor=\"middle\" font-weight=\"700\">2번 문</text><text x=\"236\" y=\"160\" text-anchor=\"middle\" font-size=\"17\">←</text><text x=\"280\" y=\"160\" text-anchor=\"middle\" font-size=\"17\">→</text>\n<text x=\"198\" y=\"176\" text-anchor=\"end\" font-size=\"11\" fill=\"#8a5a00\">다가가면 열려요 →</text>\n<path d=\"M280 186V232\" fill=\"none\" stroke=\"#1f7a8c\" stroke-width=\"3\" marker-end=\"url(#f1a)\" /><path d=\"M232 186V212H70V372\" fill=\"none\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f1b)\" />\n<rect x=\"150\" y=\"236\" width=\"160\" height=\"82\" rx=\"9\" fill=\"#e0f1f0\" stroke=\"#1f7a8c\" stroke-width=\"2\"/><circle cx=\"168\" cy=\"256\" r=\"10\" fill=\"#1f7a8c\"/><text x=\"168\" y=\"260\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">5</text><text x=\"184\" y=\"260\" font-weight=\"700\">환승 짐 창구</text><text x=\"162\" y=\"280\" font-size=\"11\">Transit Bag Drop</text><text x=\"162\" y=\"298\" font-size=\"11\">👨‍👦 태그 KOA: 여기 맡기기</text><text x=\"162\" y=\"312\" font-size=\"10.5\" fill=\"#3d5566\">카트째 받아 줘요</text>\n<rect x=\"8\" y=\"236\" width=\"122\" height=\"82\" rx=\"9\" fill=\"#fbe9ef\" stroke=\"#c2456b\" stroke-width=\"2\"/><text x=\"18\" y=\"257\" font-size=\"11.5\" font-weight=\"700\">👩 태그 HNL 또는</text><text x=\"18\" y=\"274\" font-size=\"11.5\" font-weight=\"700\">기내용만 있으면</text><text x=\"18\" y=\"294\" font-size=\"11\">맡기지 않고</text><text x=\"18\" y=\"309\" font-size=\"11\">그대로 지나가기</text>\n<path d=\"M70 322V372\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f1b)\"/>\n<path d=\"M230 320V350H112V372\" fill=\"none\" stroke=\"#1f7a8c\" stroke-width=\"3\" marker-end=\"url(#f1a)\" />\n<rect x=\"4\" y=\"378\" width=\"312\" height=\"74\" rx=\"9\" fill=\"#e9e6df\"/><path d=\"M14 432H306\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"14 10\"/><circle cx=\"24\" cy=\"400\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"24\" y=\"404\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">6</text><text x=\"40\" y=\"404\" font-weight=\"700\">밖으로 나가 왼쪽으로 약 5분 걷기</text><path d=\"M300 418H90\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"3\" marker-end=\"url(#f1k)\" /><text x=\"40\" y=\"446\" font-size=\"11\" fill=\"#3d5566\">멀리 보이는 건물이 T1</text>\n<path d=\"M58 454V474\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"3\" marker-end=\"url(#f1k)\" />\n<rect x=\"4\" y=\"478\" width=\"312\" height=\"322\" rx=\"9\" fill=\"#f3effa\" stroke=\"#cfc4e6\" /><text x=\"16\" y=\"499\" font-weight=\"700\" font-size=\"14\">터미널 1 (T1) · 이웃섬 비행기</text>\n<g transform=\"translate(0 -54)\"><circle cx=\"26\" cy=\"578\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"26\" y=\"582\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">7</text><text x=\"42\" y=\"582\" font-weight=\"700\">에스컬레이터 지나서 왼쪽 엘리베이터</text>\n<path d=\"M26 650h22l30-36h22\" fill=\"none\" stroke=\"#8b98a3\" stroke-width=\"9\"/><path d=\"M26 646h20l30-36h24\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"2\"/><text x=\"62\" y=\"672\" text-anchor=\"middle\" font-size=\"11\" fill=\"#3d5566\">에스컬레이터</text>\n<path d=\"M112 634H140\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"3\" marker-end=\"url(#f1k)\" />\n<rect x=\"150\" y=\"598\" width=\"66\" height=\"62\" rx=\"4\" fill=\"#cfd8de\" stroke=\"#5d707d\" stroke-width=\"2\"/><path d=\"M183 598V660\" stroke=\"#5d707d\" stroke-width=\"2\"/><text x=\"183\" y=\"672\" text-anchor=\"middle\" font-size=\"11\" fill=\"#3d5566\">엘리베이터</text>\n<rect x=\"234\" y=\"594\" width=\"60\" height=\"70\" rx=\"6\" fill=\"#dfe3e6\" stroke=\"#8b98a3\"/><circle cx=\"250\" cy=\"608\" r=\"8\" fill=\"#fff\" stroke=\"#8b98a3\"/><text x=\"250\" y=\"612\" text-anchor=\"middle\" font-size=\"10\">5</text><circle cx=\"278\" cy=\"608\" r=\"8\" fill=\"#fff\" stroke=\"#8b98a3\"/><text x=\"278\" y=\"612\" text-anchor=\"middle\" font-size=\"10\">4</text><circle cx=\"250\" cy=\"630\" r=\"8\" fill=\"#fff\" stroke=\"#8b98a3\"/><text x=\"250\" y=\"634\" text-anchor=\"middle\" font-size=\"10\">3</text><circle cx=\"276\" cy=\"634\" r=\"12\" fill=\"#ffe08a\" stroke=\"#e2562b\" stroke-width=\"3\"/><text x=\"276\" y=\"639\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">2</text><text x=\"264\" y=\"660\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b3401b\">2층 누르기</text></g>\n<path d=\"M183 624V638\" fill=\"none\" stroke=\"#0f2a3d\" stroke-width=\"3\" marker-end=\"url(#f1k)\" />\n<rect x=\"14\" y=\"644\" width=\"292\" height=\"146\" rx=\"9\" fill=\"#fff\" stroke=\"#cfc4e6\" /><text x=\"24\" y=\"661\" font-weight=\"700\" fill=\"#4b4f9e\">2층</text>\n<rect x=\"22\" y=\"668\" width=\"276\" height=\"46\" rx=\"9\" fill=\"#fbe9ef\" stroke=\"#c2456b\" stroke-dasharray=\"6 4\"/><text x=\"32\" y=\"687\" font-weight=\"700\" font-size=\"11.5\">👩 부친 짐이 있을 때만</text><text x=\"32\" y=\"704\" font-size=\"11\">하와이안항공 카운터에 12:00까지 맡기기</text>\n<circle cx=\"34\" cy=\"736\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"34\" y=\"740\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">8</text><text x=\"50\" y=\"740\" >길 끝 ‘All Gates’ 쪽으로</text><rect x=\"206\" y=\"724\" width=\"90\" height=\"24\" rx=\"3\" fill=\"#0f2a3d\"/><text x=\"251\" y=\"740\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\">All Gates ↑</text><circle cx=\"34\" cy=\"770\" r=\"10\" fill=\"#0f2a3d\"/><text x=\"34\" y=\"774\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">9</text><text x=\"50\" y=\"774\" >보안 검색 → 코나(Kona) 12:50 게이트</text></svg>", ret:"<svg viewBox=\"0 0 320 430\" role=\"img\" aria-label=\"호놀룰루 공항 T1에서 T2까지 귀국 환승 길 그림\" font-size=\"12\" fill=\"#0f2a3d\"><defs><marker id=\"f2a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#1f7a8c\"/></marker><marker id=\"f2b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c2456b\"/></marker><marker id=\"f2k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#0f2a3d\"/></marker></defs>\n<rect x=\"4\" y=\"4\" width=\"312\" height=\"64\" rx=\"9\" fill=\"#f3effa\" stroke=\"#cfc4e6\" /><text x=\"16\" y=\"26\" font-weight=\"700\" font-size=\"13.5\">터미널 1 (T1) · 코나에서 09:47 도착</text><text x=\"16\" y=\"48\" >먼저 짐 태그와 인천행 탑승권 확인</text>\n<path d=\"M82 70V92\" fill=\"none\" stroke=\"#1f7a8c\" stroke-width=\"3\" marker-end=\"url(#f2a)\" /><path d=\"M238 70V92\" fill=\"none\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f2b)\" />\n<rect x=\"6\" y=\"98\" width=\"148\" height=\"210\" rx=\"9\" fill=\"#e0f1f0\" stroke=\"#1f7a8c\" stroke-width=\"2\"/><text x=\"16\" y=\"119\" font-weight=\"700\" font-size=\"13.5\">안쪽 길</text><text x=\"16\" y=\"140\" font-size=\"11.5\">👨‍👦 짐 태그가 ICN</text><text x=\"16\" y=\"158\" font-size=\"11.5\">👩 기내용만 +</text><text x=\"16\" y=\"173\" font-size=\"11.5\">폰에 탑승권 있음</text><path d=\"M80 186V208\" fill=\"none\" stroke=\"#1f7a8c\" stroke-width=\"3\" marker-end=\"url(#f2a)\" /><text x=\"80\" y=\"228\" text-anchor=\"middle\" font-weight=\"700\">짐 찾지 않기</text><path d=\"M80 236V256\" fill=\"none\" stroke=\"#1f7a8c\" stroke-width=\"3\" marker-end=\"url(#f2a)\" /><text x=\"80\" y=\"276\" text-anchor=\"middle\" font-size=\"11.5\">보안 구역 안에서</text><text x=\"80\" y=\"292\" text-anchor=\"middle\" font-size=\"11.5\">걷거나 셔틀로 T2</text>\n<rect x=\"166\" y=\"98\" width=\"148\" height=\"210\" rx=\"9\" fill=\"#fbe9ef\" stroke=\"#c2456b\" stroke-width=\"2\"/><text x=\"176\" y=\"119\" font-weight=\"700\" font-size=\"13.5\">바깥 길</text><text x=\"176\" y=\"140\" font-size=\"11.5\">👩 부친 짐이 있거나</text><text x=\"176\" y=\"156\" font-size=\"11.5\">탑승권이 없으면</text><path d=\"M240 166V180\" fill=\"none\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f2b)\" /><text x=\"240\" y=\"198\" text-anchor=\"middle\" font-weight=\"700\">T1에서 짐 찾기</text><path d=\"M240 204V218\" fill=\"none\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f2b)\" /><text x=\"240\" y=\"236\" text-anchor=\"middle\" font-weight=\"700\">T2 대한항공 카운터</text><text x=\"240\" y=\"252\" text-anchor=\"middle\" font-size=\"11\" fill=\"#a3231a\">10:40 전에 도착</text><path d=\"M240 258V272\" fill=\"none\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f2b)\" /><text x=\"240\" y=\"291\" text-anchor=\"middle\" font-weight=\"700\">보안 검색 다시</text>\n<path d=\"M82 310V342\" fill=\"none\" stroke=\"#1f7a8c\" stroke-width=\"3\" marker-end=\"url(#f2a)\" /><path d=\"M238 310V342\" fill=\"none\" stroke=\"#c2456b\" stroke-width=\"3\" marker-end=\"url(#f2b)\" />\n<rect x=\"4\" y=\"348\" width=\"312\" height=\"76\" rx=\"9\" fill=\"#eaf2f8\" stroke=\"#b9d0de\" /><text x=\"16\" y=\"370\" font-weight=\"700\" font-size=\"13.5\">터미널 2 (T2) · 인천행 게이트에서 만나기</text><text x=\"16\" y=\"392\" >탑승 11:00쯤 시작 · 11:40 출발</text><text x=\"16\" y=\"412\" font-size=\"11\" fill=\"#3d5566\">시간이 남을 때만 라운지</text></svg>"};
 const KIND = {food:["food","맛집"],sight:["sight","관광"],event:["event","일정"],beach:["beach","해변"],home:["home","숙소"]};
 const CIRC = ["","①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"];
 const gq = q => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
@@ -549,12 +579,14 @@ document.getElementById("days").innerHTML = DAYS.map((d,di)=>{
     const badge = s.nomap?"✈":(s.k==="home"?"⌂":n);
     const bg = s.nomap?"#7a8b97":(s.k==="home"?"#0f2a3d":d.color);
     const [head,rest]=split(s.d);
-    const hasMore = rest.length||s.kid||s.tip||s.chk||s.p||s.m;
-    const icons=[rest.length?"📝":"",s.kid?"🧒":"",s.tip?"💡":"",s.m?"🍽":"",s.p?"🅿":"",s.chk?"🔎":""].filter(Boolean).join(" ");
+    const hasMore = rest.length||s.kid||s.tip||s.chk||s.p||s.m||s.w;
+    const icons=[rest.length?"📝":"",s.w?"👨‍👦👩":"",s.kid?"🧒":"",s.tip?"💡":"",s.m?"🍽":"",s.p?"🅿":"",s.chk?"🔎":""].filter(Boolean).join(" ");
     const top=`<div class="time">${s.t}</div>
       <h3>${esc(s.n)} <span class="tag ${cls}">${label}</span>${s.opt?'<span class="tag opt">선택</span>':""}${s.b?`<span class="tag b">B${CIRC[s.b]}</span>`:""}${s.pr?`<span class="tag pk${s.pr}">${s.pr>1?"🚨 주차 위험":"⚠️ 주차 주의"}</span>`:""}</h3>
       <p class="short">${esc(head)}</p>`;
-    const more=`<div class="more">${rest.map(r=>`<p>${esc(r)}</p>`).join("")}
+    const more=`<div class="more">${s.w?s.w.map(w=>`<div class="team ${w.k}"><b>${esc(w.h)}</b><ul>${w.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""):""}
+      ${s.fig?`<figure class="fig">${FIG[s.fig]}<figcaption>길 순서를 이해하기 위한 그림이에요. 실제 거리·모양과는 달라요</figcaption></figure>`:""}
+      ${rest.map(r=>`<p>${esc(r)}</p>`).join("")}
       ${s.m?`<div class="menu"><b>🍽 추천 메뉴 · 3인 ${esc(s.c)}</b><br>${nl(s.m)}</div>`:""}
       ${s.p?`<div class="park${s.pr>1?" hi":""}"><b>🅿 주차</b> ${nl(s.p)}</div>`:""}
       ${s.kid?`<div class="kid">🧒 ${esc(s.kid)}</div>`:""}
@@ -600,6 +632,8 @@ function lockable(m){
   el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
   return m;
 }
+let mobileDone=false;
+function initMobileMaps(){ if(mobileDone) return; mobileDone=true;
 const ov = lockable(L.map("ovmap",opts)); tiles().addTo(ov);
 const all=[];
 DAYS.forEach(d=>{ const r=ROUTES[d.id]; if(r){ L.polyline(r.c,{color:d.color,weight:4,opacity:.85}).addTo(ov).bindPopup(`${d.date} ${d.title}`); all.push(...r.c);} });
@@ -617,6 +651,62 @@ DAYS.forEach(d=>{
   });
   m.fitBounds(b,{padding:[26,26]});
 });
+}
+
+// 컴퓨터: 오른쪽에서 보고 있는 곳으로 왼쪽 지도가 따라 움직임
+let sideOn=false, side, layer, sideDay=null, curLi=null, lockY=null, marks=[];
+const cap=document.getElementById("sidecap");
+const ll=x=>!x||x.mv?null:x.nomap?(x.al||null):[x.lat,x.lng];
+const dayPts=d=>[...(ROUTES[d.id]?ROUTES[d.id].c:[]),...d.stops.filter(x=>!x.mv&&!x.nomap).map(ll)];
+function drawDay(d){
+  const id=d?d.id:"all"; if(sideDay===id) return; sideDay=id; layer.clearLayers(); marks=[];
+  (d?[d]:DAYS).forEach(x=>{const r=ROUTES[x.id]; if(!r) return;
+    if(d) L.polyline(r.c,{color:"#fff",weight:8,opacity:.9}).addTo(layer);
+    L.polyline(r.c,{color:x.color,weight:d?5:4,opacity:.9}).addTo(layer).on("click",()=>{if(!d)document.getElementById(x.id).scrollIntoView();});});
+  if(!d){ L.marker([KONA.lat,KONA.lng],{icon:pin("⌂","#0f2a3d",true)}).addTo(layer); return; }
+  const lis=document.querySelectorAll("#"+d.id+" .tl>li"); let n=0;
+  d.stops.forEach((x,i)=>{ if(!x.mv&&!x.nomap) n++; const p=ll(x); if(!p) return;
+    const home=x.k==="home", label=x.nomap?"✈":home?"⌂":n, col=home?"#0f2a3d":x.nomap?"#7a8b97":d.color;
+    const k=L.marker(p,{icon:pin(label,col,home),zIndexOffset:home?-100:0,title:x.n}).addTo(layer)
+      .on("click",()=>{lis[i].scrollIntoView(); setTimeout(()=>focusLi(lis[i],d,i),450);});
+    marks[i]={k,label,col,home}; });
+}
+function setCap(d,t,n){ cap.innerHTML=(t?'<small>'+esc(t)+'</small>':'')+'<b>'+esc(n)+'</b>'+(d&&curLi?'<button type="button">이날 전체 보기</button>':'');
+  const b=cap.querySelector("button"); if(b) b.onclick=()=>{lockY=scrollY; side.flyToBounds(dayPts(d),{padding:[50,50],duration:.6});}; }
+function clearCur(){ if(curLi) curLi.classList.remove("cur"); curLi=null; }
+function focusLi(li,d,i){
+  lockY=scrollY; if(curLi===li) return; clearCur(); curLi=li; li.classList.add("cur"); drawDay(d);
+  const x=d.stops[i]; marks.forEach((m,j)=>m&&m.k.setIcon(L.divIcon({className:"",html:'<div class="pin'+(m.home?" home":"")+(j===i?" act":"")+'" style="background:'+m.col+'">'+m.label+'</div>',iconSize:[26,26],iconAnchor:[13,13]})).setZIndexOffset(j===i?1000:m.home?-100:0));
+  const near=(from,step)=>{for(let j=from;d.stops[j];j+=step){const p=ll(d.stops[j]);if(p)return p;}return null;};
+  if(x.mv){ const p=near(i-1,-1),q=near(i+1,1);
+    if(p&&q) side.flyToBounds([p,q],{padding:[80,80],maxZoom:15,duration:.6});
+    setCap(d,d.date+"("+d.dow+") 이동",x.mv); return; }
+  const p=ll(x)||near(i-1,-1)||near(i+1,1);
+  if(p) side.flyTo(p,x.nomap?16:14,{duration:.7});
+  setCap(d,d.date+"("+d.dow+") "+x.t,x.n);
+}
+function spy(){
+  if(!sideOn) return; if(lockY!==null&&Math.abs(scrollY-lockY)<40) return; lockY=null;
+  const y=innerHeight*.32; let sec=null;
+  document.querySelectorAll("main section").forEach(e=>{if(e.getBoundingClientRect().top<=y)sec=e;});
+  const d=sec&&DAYS.find(x=>x.id===sec.id);
+  if(!d){ clearCur(); if(sideDay!=="all"){drawDay(null); side.flyToBounds(DAYS.flatMap(dayPts),{padding:[30,30],duration:.6});} setCap(null,"","빅아일랜드 전체 동선"); return; }
+  const lis=[...sec.querySelectorAll(".tl>li")]; let i=-1;
+  lis.forEach((e,j)=>{if(e.getBoundingClientRect().top<=y)i=j;});
+  if(i<0){ const fresh=sideDay!==d.id||curLi; clearCur(); if(fresh){sideDay=null;drawDay(d); side.flyToBounds(dayPts(d),{padding:[50,50],duration:.6});} setCap(d,d.date+"("+d.dow+") 전체 경로",d.title); return; }
+  if(lis[i]!==curLi){ focusLi(lis[i],d,i); lockY=null; }
+}
+function initSide(){
+  if(!side){ side=L.map("sidemap",{scrollWheelZoom:true,keyboard:false}); tiles().addTo(side); layer=L.layerGroup().addTo(side);
+    side.fitBounds(DAYS.flatMap(dayPts),{padding:[30,30]});
+    let tm; addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(spy,140);},{passive:true});
+    DAYS.forEach(d=>document.querySelectorAll("#"+d.id+" .tl>li").forEach((li,i)=>li.addEventListener("click",()=>{if(sideOn)focusLi(li,d,i);})));
+  } else side.invalidateSize();
+  spy();
+}
+const wide=matchMedia("(min-width:1024px)");
+function layoutMaps(){ sideOn=wide.matches; if(sideOn) initSide(); else initMobileMaps(); }
+wide.addEventListener("change",layoutMaps); layoutMaps();
 
 // 탭 줄만 가로로 스크롤 (페이지 세로 스크롤은 건드리지 않음)
 const links=[...tabs.querySelectorAll(".tab")];
