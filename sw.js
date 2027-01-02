@@ -49,7 +49,7 @@ self.addEventListener("fetch", e => {
   // 내 페이지: 인터넷 되면 최신, 안 되면 저장본
   if (u.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); return r; })
+      (req.mode === "navigate" ? fetch(req) : fetch(req.url, { cache: "no-cache" })).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); return r; })
         .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("./index.html")))
     );
     return;
